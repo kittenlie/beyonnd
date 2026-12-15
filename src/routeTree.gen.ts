@@ -10,33 +10,350 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as AuthenticatedVisitorRouteRouteImport } from './routes/_authenticated/_visitor/route'
+import { Route as AuthenticatedAdminRouteRouteImport } from './routes/_authenticated/admin/route'
+import { Route as AuthenticatedBusinessRouteRouteImport } from './routes/_authenticated/business/route'
+import { Route as AuthenticatedHomeRouteImport } from './routes/_authenticated/home'
+import { Route as AuthenticatedNoAccessRouteImport } from './routes/_authenticated/no-access'
+import { Route as AuthenticatedPendingRouteImport } from './routes/_authenticated/pending'
+import { Route as AuthenticatedStaffRouteRouteImport } from './routes/_authenticated/staff/route'
+import { Route as AuthenticatedVisitorDiscoverRouteImport } from './routes/_authenticated/_visitor/discover'
+import { Route as AuthenticatedVisitorMyCodeRouteImport } from './routes/_authenticated/_visitor/my-code'
+import { Route as AuthenticatedVisitorPassportRouteImport } from './routes/_authenticated/_visitor/passport'
+import { Route as AuthenticatedVisitorProfileRouteImport } from './routes/_authenticated/_visitor/profile'
+import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin/index'
+import { Route as AuthenticatedAdminApprovalsRouteImport } from './routes/_authenticated/admin/approvals'
+import { Route as AuthenticatedAdminAuditRouteImport } from './routes/_authenticated/admin/audit'
+import { Route as AuthenticatedAdminContentRouteImport } from './routes/_authenticated/admin/content'
+import { Route as AuthenticatedAdminEvidenceRouteImport } from './routes/_authenticated/admin/evidence'
+import { Route as AuthenticatedAdminPilotLogRouteImport } from './routes/_authenticated/admin/pilot-log'
+import { Route as AuthenticatedBusinessIndexRouteImport } from './routes/_authenticated/business/index'
+import { Route as AuthenticatedBusinessExperiencesRouteImport } from './routes/_authenticated/business/experiences'
+import { Route as AuthenticatedBusinessFeedbackRouteImport } from './routes/_authenticated/business/feedback'
+import { Route as AuthenticatedBusinessProfileRouteImport } from './routes/_authenticated/business/profile'
+import { Route as AuthenticatedStaffIndexRouteImport } from './routes/_authenticated/staff/index'
+import { Route as AuthenticatedStaffRecordRouteImport } from './routes/_authenticated/staff/record'
+import { Route as AuthenticatedStaffScanRouteImport } from './routes/_authenticated/staff/scan'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedVisitorRouteRoute =
+  AuthenticatedVisitorRouteRouteImport.update({
+    id: '/_visitor',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedAdminRouteRoute = AuthenticatedAdminRouteRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedBusinessRouteRoute =
+  AuthenticatedBusinessRouteRouteImport.update({
+    id: '/business',
+    path: '/business',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedHomeRoute = AuthenticatedHomeRouteImport.update({
+  id: '/home',
+  path: '/home',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedNoAccessRoute = AuthenticatedNoAccessRouteImport.update({
+  id: '/no-access',
+  path: '/no-access',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedPendingRoute = AuthenticatedPendingRouteImport.update({
+  id: '/pending',
+  path: '/pending',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedStaffRouteRoute = AuthenticatedStaffRouteRouteImport.update({
+  id: '/staff',
+  path: '/staff',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedVisitorDiscoverRoute =
+  AuthenticatedVisitorDiscoverRouteImport.update({
+    id: '/discover',
+    path: '/discover',
+    getParentRoute: () => AuthenticatedVisitorRouteRoute,
+  } as any)
+const AuthenticatedVisitorMyCodeRoute =
+  AuthenticatedVisitorMyCodeRouteImport.update({
+    id: '/my-code',
+    path: '/my-code',
+    getParentRoute: () => AuthenticatedVisitorRouteRoute,
+  } as any)
+const AuthenticatedVisitorPassportRoute =
+  AuthenticatedVisitorPassportRouteImport.update({
+    id: '/passport',
+    path: '/passport',
+    getParentRoute: () => AuthenticatedVisitorRouteRoute,
+  } as any)
+const AuthenticatedVisitorProfileRoute =
+  AuthenticatedVisitorProfileRouteImport.update({
+    id: '/profile',
+    path: '/profile',
+    getParentRoute: () => AuthenticatedVisitorRouteRoute,
+  } as any)
+const AuthenticatedAdminIndexRoute = AuthenticatedAdminIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AuthenticatedAdminRouteRoute,
+} as any)
+const AuthenticatedAdminApprovalsRoute =
+  AuthenticatedAdminApprovalsRouteImport.update({
+    id: '/approvals',
+    path: '/approvals',
+    getParentRoute: () => AuthenticatedAdminRouteRoute,
+  } as any)
+const AuthenticatedAdminAuditRoute = AuthenticatedAdminAuditRouteImport.update({
+  id: '/audit',
+  path: '/audit',
+  getParentRoute: () => AuthenticatedAdminRouteRoute,
+} as any)
+const AuthenticatedAdminContentRoute =
+  AuthenticatedAdminContentRouteImport.update({
+    id: '/content',
+    path: '/content',
+    getParentRoute: () => AuthenticatedAdminRouteRoute,
+  } as any)
+const AuthenticatedAdminEvidenceRoute =
+  AuthenticatedAdminEvidenceRouteImport.update({
+    id: '/evidence',
+    path: '/evidence',
+    getParentRoute: () => AuthenticatedAdminRouteRoute,
+  } as any)
+const AuthenticatedAdminPilotLogRoute =
+  AuthenticatedAdminPilotLogRouteImport.update({
+    id: '/pilot-log',
+    path: '/pilot-log',
+    getParentRoute: () => AuthenticatedAdminRouteRoute,
+  } as any)
+const AuthenticatedBusinessIndexRoute =
+  AuthenticatedBusinessIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => AuthenticatedBusinessRouteRoute,
+  } as any)
+const AuthenticatedBusinessExperiencesRoute =
+  AuthenticatedBusinessExperiencesRouteImport.update({
+    id: '/experiences',
+    path: '/experiences',
+    getParentRoute: () => AuthenticatedBusinessRouteRoute,
+  } as any)
+const AuthenticatedBusinessFeedbackRoute =
+  AuthenticatedBusinessFeedbackRouteImport.update({
+    id: '/feedback',
+    path: '/feedback',
+    getParentRoute: () => AuthenticatedBusinessRouteRoute,
+  } as any)
+const AuthenticatedBusinessProfileRoute =
+  AuthenticatedBusinessProfileRouteImport.update({
+    id: '/profile',
+    path: '/profile',
+    getParentRoute: () => AuthenticatedBusinessRouteRoute,
+  } as any)
+const AuthenticatedStaffIndexRoute = AuthenticatedStaffIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AuthenticatedStaffRouteRoute,
+} as any)
+const AuthenticatedStaffRecordRoute =
+  AuthenticatedStaffRecordRouteImport.update({
+    id: '/record',
+    path: '/record',
+    getParentRoute: () => AuthenticatedStaffRouteRoute,
+  } as any)
+const AuthenticatedStaffScanRoute = AuthenticatedStaffScanRouteImport.update({
+  id: '/scan',
+  path: '/scan',
+  getParentRoute: () => AuthenticatedStaffRouteRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
+  '/admin': typeof AuthenticatedAdminRouteRouteWithChildren
+  '/business': typeof AuthenticatedBusinessRouteRouteWithChildren
+  '/staff': typeof AuthenticatedStaffRouteRouteWithChildren
+  '/home': typeof AuthenticatedHomeRoute
+  '/no-access': typeof AuthenticatedNoAccessRoute
+  '/pending': typeof AuthenticatedPendingRoute
+  '/discover': typeof AuthenticatedVisitorDiscoverRoute
+  '/my-code': typeof AuthenticatedVisitorMyCodeRoute
+  '/passport': typeof AuthenticatedVisitorPassportRoute
+  '/profile': typeof AuthenticatedVisitorProfileRoute
+  '/admin/approvals': typeof AuthenticatedAdminApprovalsRoute
+  '/admin/audit': typeof AuthenticatedAdminAuditRoute
+  '/admin/content': typeof AuthenticatedAdminContentRoute
+  '/admin/evidence': typeof AuthenticatedAdminEvidenceRoute
+  '/admin/pilot-log': typeof AuthenticatedAdminPilotLogRoute
+  '/business/experiences': typeof AuthenticatedBusinessExperiencesRoute
+  '/business/feedback': typeof AuthenticatedBusinessFeedbackRoute
+  '/business/profile': typeof AuthenticatedBusinessProfileRoute
+  '/staff/record': typeof AuthenticatedStaffRecordRoute
+  '/staff/scan': typeof AuthenticatedStaffScanRoute
+  '/admin/': typeof AuthenticatedAdminIndexRoute
+  '/business/': typeof AuthenticatedBusinessIndexRoute
+  '/staff/': typeof AuthenticatedStaffIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
+  '/home': typeof AuthenticatedHomeRoute
+  '/no-access': typeof AuthenticatedNoAccessRoute
+  '/pending': typeof AuthenticatedPendingRoute
+  '/discover': typeof AuthenticatedVisitorDiscoverRoute
+  '/my-code': typeof AuthenticatedVisitorMyCodeRoute
+  '/passport': typeof AuthenticatedVisitorPassportRoute
+  '/profile': typeof AuthenticatedVisitorProfileRoute
+  '/admin/approvals': typeof AuthenticatedAdminApprovalsRoute
+  '/admin/audit': typeof AuthenticatedAdminAuditRoute
+  '/admin/content': typeof AuthenticatedAdminContentRoute
+  '/admin/evidence': typeof AuthenticatedAdminEvidenceRoute
+  '/admin/pilot-log': typeof AuthenticatedAdminPilotLogRoute
+  '/business/experiences': typeof AuthenticatedBusinessExperiencesRoute
+  '/business/feedback': typeof AuthenticatedBusinessFeedbackRoute
+  '/business/profile': typeof AuthenticatedBusinessProfileRoute
+  '/staff/record': typeof AuthenticatedStaffRecordRoute
+  '/staff/scan': typeof AuthenticatedStaffScanRoute
+  '/admin': typeof AuthenticatedAdminIndexRoute
+  '/business': typeof AuthenticatedBusinessIndexRoute
+  '/staff': typeof AuthenticatedStaffIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/auth': typeof AuthRoute
+  '/_authenticated/_visitor': typeof AuthenticatedVisitorRouteRouteWithChildren
+  '/_authenticated/admin': typeof AuthenticatedAdminRouteRouteWithChildren
+  '/_authenticated/business': typeof AuthenticatedBusinessRouteRouteWithChildren
+  '/_authenticated/staff': typeof AuthenticatedStaffRouteRouteWithChildren
+  '/_authenticated/home': typeof AuthenticatedHomeRoute
+  '/_authenticated/no-access': typeof AuthenticatedNoAccessRoute
+  '/_authenticated/pending': typeof AuthenticatedPendingRoute
+  '/_authenticated/_visitor/discover': typeof AuthenticatedVisitorDiscoverRoute
+  '/_authenticated/_visitor/my-code': typeof AuthenticatedVisitorMyCodeRoute
+  '/_authenticated/_visitor/passport': typeof AuthenticatedVisitorPassportRoute
+  '/_authenticated/_visitor/profile': typeof AuthenticatedVisitorProfileRoute
+  '/_authenticated/admin/approvals': typeof AuthenticatedAdminApprovalsRoute
+  '/_authenticated/admin/audit': typeof AuthenticatedAdminAuditRoute
+  '/_authenticated/admin/content': typeof AuthenticatedAdminContentRoute
+  '/_authenticated/admin/evidence': typeof AuthenticatedAdminEvidenceRoute
+  '/_authenticated/admin/pilot-log': typeof AuthenticatedAdminPilotLogRoute
+  '/_authenticated/business/experiences': typeof AuthenticatedBusinessExperiencesRoute
+  '/_authenticated/business/feedback': typeof AuthenticatedBusinessFeedbackRoute
+  '/_authenticated/business/profile': typeof AuthenticatedBusinessProfileRoute
+  '/_authenticated/staff/record': typeof AuthenticatedStaffRecordRoute
+  '/_authenticated/staff/scan': typeof AuthenticatedStaffScanRoute
+  '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
+  '/_authenticated/business/': typeof AuthenticatedBusinessIndexRoute
+  '/_authenticated/staff/': typeof AuthenticatedStaffIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/auth'
+    | '/admin'
+    | '/business'
+    | '/staff'
+    | '/home'
+    | '/no-access'
+    | '/pending'
+    | '/discover'
+    | '/my-code'
+    | '/passport'
+    | '/profile'
+    | '/admin/approvals'
+    | '/admin/audit'
+    | '/admin/content'
+    | '/admin/evidence'
+    | '/admin/pilot-log'
+    | '/business/experiences'
+    | '/business/feedback'
+    | '/business/profile'
+    | '/staff/record'
+    | '/staff/scan'
+    | '/admin/'
+    | '/business/'
+    | '/staff/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/auth'
+    | '/home'
+    | '/no-access'
+    | '/pending'
+    | '/discover'
+    | '/my-code'
+    | '/passport'
+    | '/profile'
+    | '/admin/approvals'
+    | '/admin/audit'
+    | '/admin/content'
+    | '/admin/evidence'
+    | '/admin/pilot-log'
+    | '/business/experiences'
+    | '/business/feedback'
+    | '/business/profile'
+    | '/staff/record'
+    | '/staff/scan'
+    | '/admin'
+    | '/business'
+    | '/staff'
+  id:
+    | '__root__'
+    | '/'
+    | '/_authenticated'
+    | '/auth'
+    | '/_authenticated/_visitor'
+    | '/_authenticated/admin'
+    | '/_authenticated/business'
+    | '/_authenticated/staff'
+    | '/_authenticated/home'
+    | '/_authenticated/no-access'
+    | '/_authenticated/pending'
+    | '/_authenticated/_visitor/discover'
+    | '/_authenticated/_visitor/my-code'
+    | '/_authenticated/_visitor/passport'
+    | '/_authenticated/_visitor/profile'
+    | '/_authenticated/admin/approvals'
+    | '/_authenticated/admin/audit'
+    | '/_authenticated/admin/content'
+    | '/_authenticated/admin/evidence'
+    | '/_authenticated/admin/pilot-log'
+    | '/_authenticated/business/experiences'
+    | '/_authenticated/business/feedback'
+    | '/_authenticated/business/profile'
+    | '/_authenticated/staff/record'
+    | '/_authenticated/staff/scan'
+    | '/_authenticated/admin/'
+    | '/_authenticated/business/'
+    | '/_authenticated/staff/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  AuthRoute: typeof AuthRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +365,301 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/_visitor': {
+      id: '/_authenticated/_visitor'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedVisitorRouteRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/admin': {
+      id: '/_authenticated/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AuthenticatedAdminRouteRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/business': {
+      id: '/_authenticated/business'
+      path: '/business'
+      fullPath: '/business'
+      preLoaderRoute: typeof AuthenticatedBusinessRouteRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/home': {
+      id: '/_authenticated/home'
+      path: '/home'
+      fullPath: '/home'
+      preLoaderRoute: typeof AuthenticatedHomeRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/no-access': {
+      id: '/_authenticated/no-access'
+      path: '/no-access'
+      fullPath: '/no-access'
+      preLoaderRoute: typeof AuthenticatedNoAccessRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/pending': {
+      id: '/_authenticated/pending'
+      path: '/pending'
+      fullPath: '/pending'
+      preLoaderRoute: typeof AuthenticatedPendingRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/staff': {
+      id: '/_authenticated/staff'
+      path: '/staff'
+      fullPath: '/staff'
+      preLoaderRoute: typeof AuthenticatedStaffRouteRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/_visitor/discover': {
+      id: '/_authenticated/_visitor/discover'
+      path: '/discover'
+      fullPath: '/discover'
+      preLoaderRoute: typeof AuthenticatedVisitorDiscoverRouteImport
+      parentRoute: typeof AuthenticatedVisitorRouteRoute
+    }
+    '/_authenticated/_visitor/my-code': {
+      id: '/_authenticated/_visitor/my-code'
+      path: '/my-code'
+      fullPath: '/my-code'
+      preLoaderRoute: typeof AuthenticatedVisitorMyCodeRouteImport
+      parentRoute: typeof AuthenticatedVisitorRouteRoute
+    }
+    '/_authenticated/_visitor/passport': {
+      id: '/_authenticated/_visitor/passport'
+      path: '/passport'
+      fullPath: '/passport'
+      preLoaderRoute: typeof AuthenticatedVisitorPassportRouteImport
+      parentRoute: typeof AuthenticatedVisitorRouteRoute
+    }
+    '/_authenticated/_visitor/profile': {
+      id: '/_authenticated/_visitor/profile'
+      path: '/profile'
+      fullPath: '/profile'
+      preLoaderRoute: typeof AuthenticatedVisitorProfileRouteImport
+      parentRoute: typeof AuthenticatedVisitorRouteRoute
+    }
+    '/_authenticated/admin/': {
+      id: '/_authenticated/admin/'
+      path: '/'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AuthenticatedAdminIndexRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
+    '/_authenticated/admin/approvals': {
+      id: '/_authenticated/admin/approvals'
+      path: '/approvals'
+      fullPath: '/admin/approvals'
+      preLoaderRoute: typeof AuthenticatedAdminApprovalsRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
+    '/_authenticated/admin/audit': {
+      id: '/_authenticated/admin/audit'
+      path: '/audit'
+      fullPath: '/admin/audit'
+      preLoaderRoute: typeof AuthenticatedAdminAuditRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
+    '/_authenticated/admin/content': {
+      id: '/_authenticated/admin/content'
+      path: '/content'
+      fullPath: '/admin/content'
+      preLoaderRoute: typeof AuthenticatedAdminContentRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
+    '/_authenticated/admin/evidence': {
+      id: '/_authenticated/admin/evidence'
+      path: '/evidence'
+      fullPath: '/admin/evidence'
+      preLoaderRoute: typeof AuthenticatedAdminEvidenceRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
+    '/_authenticated/admin/pilot-log': {
+      id: '/_authenticated/admin/pilot-log'
+      path: '/pilot-log'
+      fullPath: '/admin/pilot-log'
+      preLoaderRoute: typeof AuthenticatedAdminPilotLogRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
+    '/_authenticated/business/': {
+      id: '/_authenticated/business/'
+      path: '/'
+      fullPath: '/business/'
+      preLoaderRoute: typeof AuthenticatedBusinessIndexRouteImport
+      parentRoute: typeof AuthenticatedBusinessRouteRoute
+    }
+    '/_authenticated/business/experiences': {
+      id: '/_authenticated/business/experiences'
+      path: '/experiences'
+      fullPath: '/business/experiences'
+      preLoaderRoute: typeof AuthenticatedBusinessExperiencesRouteImport
+      parentRoute: typeof AuthenticatedBusinessRouteRoute
+    }
+    '/_authenticated/business/feedback': {
+      id: '/_authenticated/business/feedback'
+      path: '/feedback'
+      fullPath: '/business/feedback'
+      preLoaderRoute: typeof AuthenticatedBusinessFeedbackRouteImport
+      parentRoute: typeof AuthenticatedBusinessRouteRoute
+    }
+    '/_authenticated/business/profile': {
+      id: '/_authenticated/business/profile'
+      path: '/profile'
+      fullPath: '/business/profile'
+      preLoaderRoute: typeof AuthenticatedBusinessProfileRouteImport
+      parentRoute: typeof AuthenticatedBusinessRouteRoute
+    }
+    '/_authenticated/staff/': {
+      id: '/_authenticated/staff/'
+      path: '/'
+      fullPath: '/staff/'
+      preLoaderRoute: typeof AuthenticatedStaffIndexRouteImport
+      parentRoute: typeof AuthenticatedStaffRouteRoute
+    }
+    '/_authenticated/staff/record': {
+      id: '/_authenticated/staff/record'
+      path: '/record'
+      fullPath: '/staff/record'
+      preLoaderRoute: typeof AuthenticatedStaffRecordRouteImport
+      parentRoute: typeof AuthenticatedStaffRouteRoute
+    }
+    '/_authenticated/staff/scan': {
+      id: '/_authenticated/staff/scan'
+      path: '/scan'
+      fullPath: '/staff/scan'
+      preLoaderRoute: typeof AuthenticatedStaffScanRouteImport
+      parentRoute: typeof AuthenticatedStaffRouteRoute
+    }
   }
 }
 
+interface AuthenticatedVisitorRouteRouteChildren {
+  AuthenticatedVisitorDiscoverRoute: typeof AuthenticatedVisitorDiscoverRoute
+  AuthenticatedVisitorMyCodeRoute: typeof AuthenticatedVisitorMyCodeRoute
+  AuthenticatedVisitorPassportRoute: typeof AuthenticatedVisitorPassportRoute
+  AuthenticatedVisitorProfileRoute: typeof AuthenticatedVisitorProfileRoute
+}
+
+const AuthenticatedVisitorRouteRouteChildren: AuthenticatedVisitorRouteRouteChildren =
+  {
+    AuthenticatedVisitorDiscoverRoute: AuthenticatedVisitorDiscoverRoute,
+    AuthenticatedVisitorMyCodeRoute: AuthenticatedVisitorMyCodeRoute,
+    AuthenticatedVisitorPassportRoute: AuthenticatedVisitorPassportRoute,
+    AuthenticatedVisitorProfileRoute: AuthenticatedVisitorProfileRoute,
+  }
+
+const AuthenticatedVisitorRouteRouteWithChildren =
+  AuthenticatedVisitorRouteRoute._addFileChildren(
+    AuthenticatedVisitorRouteRouteChildren,
+  )
+
+interface AuthenticatedAdminRouteRouteChildren {
+  AuthenticatedAdminApprovalsRoute: typeof AuthenticatedAdminApprovalsRoute
+  AuthenticatedAdminAuditRoute: typeof AuthenticatedAdminAuditRoute
+  AuthenticatedAdminContentRoute: typeof AuthenticatedAdminContentRoute
+  AuthenticatedAdminEvidenceRoute: typeof AuthenticatedAdminEvidenceRoute
+  AuthenticatedAdminPilotLogRoute: typeof AuthenticatedAdminPilotLogRoute
+  AuthenticatedAdminIndexRoute: typeof AuthenticatedAdminIndexRoute
+}
+
+const AuthenticatedAdminRouteRouteChildren: AuthenticatedAdminRouteRouteChildren =
+  {
+    AuthenticatedAdminApprovalsRoute: AuthenticatedAdminApprovalsRoute,
+    AuthenticatedAdminAuditRoute: AuthenticatedAdminAuditRoute,
+    AuthenticatedAdminContentRoute: AuthenticatedAdminContentRoute,
+    AuthenticatedAdminEvidenceRoute: AuthenticatedAdminEvidenceRoute,
+    AuthenticatedAdminPilotLogRoute: AuthenticatedAdminPilotLogRoute,
+    AuthenticatedAdminIndexRoute: AuthenticatedAdminIndexRoute,
+  }
+
+const AuthenticatedAdminRouteRouteWithChildren =
+  AuthenticatedAdminRouteRoute._addFileChildren(
+    AuthenticatedAdminRouteRouteChildren,
+  )
+
+interface AuthenticatedBusinessRouteRouteChildren {
+  AuthenticatedBusinessExperiencesRoute: typeof AuthenticatedBusinessExperiencesRoute
+  AuthenticatedBusinessFeedbackRoute: typeof AuthenticatedBusinessFeedbackRoute
+  AuthenticatedBusinessProfileRoute: typeof AuthenticatedBusinessProfileRoute
+  AuthenticatedBusinessIndexRoute: typeof AuthenticatedBusinessIndexRoute
+}
+
+const AuthenticatedBusinessRouteRouteChildren: AuthenticatedBusinessRouteRouteChildren =
+  {
+    AuthenticatedBusinessExperiencesRoute:
+      AuthenticatedBusinessExperiencesRoute,
+    AuthenticatedBusinessFeedbackRoute: AuthenticatedBusinessFeedbackRoute,
+    AuthenticatedBusinessProfileRoute: AuthenticatedBusinessProfileRoute,
+    AuthenticatedBusinessIndexRoute: AuthenticatedBusinessIndexRoute,
+  }
+
+const AuthenticatedBusinessRouteRouteWithChildren =
+  AuthenticatedBusinessRouteRoute._addFileChildren(
+    AuthenticatedBusinessRouteRouteChildren,
+  )
+
+interface AuthenticatedStaffRouteRouteChildren {
+  AuthenticatedStaffRecordRoute: typeof AuthenticatedStaffRecordRoute
+  AuthenticatedStaffScanRoute: typeof AuthenticatedStaffScanRoute
+  AuthenticatedStaffIndexRoute: typeof AuthenticatedStaffIndexRoute
+}
+
+const AuthenticatedStaffRouteRouteChildren: AuthenticatedStaffRouteRouteChildren =
+  {
+    AuthenticatedStaffRecordRoute: AuthenticatedStaffRecordRoute,
+    AuthenticatedStaffScanRoute: AuthenticatedStaffScanRoute,
+    AuthenticatedStaffIndexRoute: AuthenticatedStaffIndexRoute,
+  }
+
+const AuthenticatedStaffRouteRouteWithChildren =
+  AuthenticatedStaffRouteRoute._addFileChildren(
+    AuthenticatedStaffRouteRouteChildren,
+  )
+
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedVisitorRouteRoute: typeof AuthenticatedVisitorRouteRouteWithChildren
+  AuthenticatedAdminRouteRoute: typeof AuthenticatedAdminRouteRouteWithChildren
+  AuthenticatedBusinessRouteRoute: typeof AuthenticatedBusinessRouteRouteWithChildren
+  AuthenticatedStaffRouteRoute: typeof AuthenticatedStaffRouteRouteWithChildren
+  AuthenticatedHomeRoute: typeof AuthenticatedHomeRoute
+  AuthenticatedNoAccessRoute: typeof AuthenticatedNoAccessRoute
+  AuthenticatedPendingRoute: typeof AuthenticatedPendingRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedVisitorRouteRoute: AuthenticatedVisitorRouteRouteWithChildren,
+  AuthenticatedAdminRouteRoute: AuthenticatedAdminRouteRouteWithChildren,
+  AuthenticatedBusinessRouteRoute: AuthenticatedBusinessRouteRouteWithChildren,
+  AuthenticatedStaffRouteRoute: AuthenticatedStaffRouteRouteWithChildren,
+  AuthenticatedHomeRoute: AuthenticatedHomeRoute,
+  AuthenticatedNoAccessRoute: AuthenticatedNoAccessRoute,
+  AuthenticatedPendingRoute: AuthenticatedPendingRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  AuthRoute: AuthRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

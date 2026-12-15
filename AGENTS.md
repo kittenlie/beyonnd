@@ -28,3 +28,15 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- All UI text goes through `src/lib/i18n/dictionary.ts` (`en` and `ar` share keys) and `useI18n()`; never hard-code strings. Why: the app is bilingual with live RTL switching.
+- Use logical Tailwind classes (`ms/me/ps/pe`, `start/end`) and `rtl:rotate-180` on directional icons. Why: Arabic is a true RTL layout.
+- Colours come only from the tokens in `src/styles.css` (`gold` is decorative). Why: fixed brand palette, light theme only.
+- Signed-in screens live under `src/routes/_authenticated/`; each role area has a `route.tsx` layout that guards with `roleAccess()` from `src/lib/roles.ts` and renders `AppShell`. Why: one guard and one nav per role.
+- Route guards only hide screens; access is enforced by RLS and `has_role()` (active status only) in the database. Why: the browser is never trusted.
+- `scan_tokens`, `stamps`, `shifts`, `insight_summaries` and `audit_log` have no browser write grants; write them only from server functions with the admin client after checking the caller. Why: stamp rules are server-enforced.
+- Businesses read feedback only via the `business_feedback` view and other users read businesses via `businesses_public`. Why: visitor identity and private contact details must never leak.
+- Signup role intent travels in sign-up metadata and is applied by the `handle_new_user` trigger, which only ever creates pending business/staff requests. Why: admin can never be self-assigned.
+- Brand components live in `src/components/beyond/`. Why: keeps shadcn `ui/` untouched.
