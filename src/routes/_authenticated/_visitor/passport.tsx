@@ -51,7 +51,6 @@ function PassportPage() {
   const { t, lang } = useI18n();
   const { user } = Route.useRouteContext();
   const search = Route.useSearch();
-  const navigate = Route.useNavigate();
   const { data: experiences } = useSuspenseQuery(liveExperiencesQueryOptions());
   const { data: stamps } = useSuspenseQuery(myStampsQueryOptions(user.id));
   const { data: collectionData } = useSuspenseQuery(collectionsQueryOptions());
@@ -122,38 +121,36 @@ function PassportPage() {
         );
 
   return (
-    <div className="space-y-6">
-      <h1 className="sr-only">{t("navPassport")}</h1>
-
-      <section className="grid animate-card-in grid-cols-[auto_minmax(0,1fr)] items-center gap-4 rounded-2xl border bg-card p-4 shadow-soft">
-        <ProgressRing value={total === 0 ? 0 : collected / total} size={84} stroke={8}>
-          <span className="text-2xl font-extrabold text-primary">{collected}</span>
-        </ProgressRing>
-        <div className="min-w-0">
-          <p className="text-xl font-extrabold text-secondary" data-testid="stamp-progress">
-            {t("stampsProgress", { n: collected, total })}
-          </p>
-          <p className="text-muted-foreground">
-            {total === 0
-              ? t("noLiveExperiences")
-              : collected === 0
-                ? t("passportEmpty")
-                : collected === total
-                  ? t("progressAll")
-                  : t("progressSome")}
-          </p>
+    <div className="space-y-12">
+      <header className="animate-card-in">
+        <p className="eyebrow text-primary">{t("passportEyebrow")}</p>
+        <h1 className="mt-2 text-3xl leading-tight font-extrabold text-secondary">{t("navPassport")}</h1>
+        <div className="mt-6 grid grid-cols-[auto_minmax(0,1fr)] items-center gap-5 border-y py-5">
+          <ProgressRing value={total === 0 ? 0 : collected / total} size={72} stroke={6}>
+            <span className="text-xl font-extrabold text-primary">{collected}</span>
+          </ProgressRing>
+          <div className="min-w-0">
+            <p className="text-lg font-extrabold text-secondary" data-testid="stamp-progress">
+              {t("stampsProgress", { n: collected, total })}
+            </p>
+            <p className="text-sm text-muted-foreground">
+              {total === 0
+                ? t("noLiveExperiences")
+                : collected === 0
+                  ? t("passportEmpty")
+                  : collected === total
+                    ? t("progressAll")
+                    : t("progressSome")}
+            </p>
+          </div>
         </div>
-      </section>
-
-      <CollectionsRow items={collections} userId={user.id} />
+      </header>
 
       {open && total > 0 ? (
         <PassportPages
-          slots={pages[page - 1] ?? []}
-          page={page}
-          pageCount={pages.length}
+          pages={pages}
+          initialPage={page}
           justOpened={justOpened}
-          onPage={(next) => void navigate({ to: ".", search: next > 1 ? { page: next } : {} })}
           onClose={() => setOpenState(false)}
         />
       ) : (
@@ -165,9 +162,11 @@ function PassportPage() {
       )}
       {open && total === 0 && <p className="text-center text-muted-foreground">{t("noLiveExperiences")}</p>}
 
+      <CollectionsRow items={collections} userId={user.id} />
+
       {stops.length > 0 && (
         <section aria-labelledby="next-stop" data-testid="next-stop">
-          <h2 id="next-stop" className="text-lg font-extrabold text-secondary">
+          <h2 id="next-stop" className="text-xl font-extrabold text-secondary">
             {t("nextStop")}
           </h2>
           <p className="text-muted-foreground">{t("nextStopNote")}</p>

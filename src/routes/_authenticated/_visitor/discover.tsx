@@ -1,6 +1,6 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { Link, createFileRoute } from "@tanstack/react-router";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 
 import { Art } from "@/components/beyond/Art";
 import { ExperienceCard } from "@/components/beyond/ExperienceCard";
@@ -40,7 +40,16 @@ export const Route = createFileRoute("/_authenticated/_visitor/discover")({
   notFoundComponent: ExperienceNotFound,
 });
 
-const kicker = "text-xs font-bold ltr:uppercase ltr:tracking-[0.18em]";
+const kicker = "eyebrow";
+/** Tal Moreeb: the Liwa International Festival is held around it, so its guide leads Discover. */
+const FESTIVAL_PLACE = "d0000000-0000-4000-8000-000000000002";
+const FESTIVAL_SITE = "https://liwainternationalfestival.ae/en";
+const FESTIVAL_FACTS = [
+  ["festivalWhen", "festivalWhenText"],
+  ["festivalWhere", "festivalWhereText"],
+  ["festivalVillage", "festivalVillageText"],
+  ["festivalHeritage", "festivalHeritageText"],
+] as const;
 const focus = "focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2";
 
 function DiscoverPage() {
@@ -69,7 +78,7 @@ function DiscoverPage() {
     .filter((place) => !place.is_paused)
     .sort((a, b) => featureRank(a.id) - featureRank(b.id))
     .map(describe);
-  const cover = ordered[0];
+  const cover = ordered.find((story) => story.place.id === FESTIVAL_PLACE) ?? ordered[0];
   const stories = ordered.filter((story) => !cat || story.place.category === cat);
   const lead = stories[0];
   const pair = stories.length >= 3 ? stories.slice(1, 3) : [];
@@ -109,7 +118,32 @@ function DiscoverPage() {
         </div>
       </section>
 
-      <nav aria-label={t("categoriesLabel")} className="-mx-4 flex gap-2 overflow-x-auto px-4 py-5">
+      <section aria-labelledby="festival" className="pt-10 pb-4" data-testid="festival">
+        <p className={cn(kicker, "text-primary")}>{t("festivalKicker")}</p>
+        <h2 id="festival" className="mt-2 text-2xl font-extrabold text-secondary">
+          {t("festivalHeading")}
+        </h2>
+        <dl className="mt-5 divide-y border-y">
+          {FESTIVAL_FACTS.map(([label, text]) => (
+            <div key={label} className="grid grid-cols-[6.5rem_minmax(0,1fr)] gap-4 py-4">
+              <dt className="text-sm font-bold text-secondary">{t(label)}</dt>
+              <dd className="leading-relaxed">{t(text)}</dd>
+            </div>
+          ))}
+        </dl>
+        <p className="mt-4 text-sm text-muted-foreground">{t("festivalCheck")}</p>
+        <a
+          href={FESTIVAL_SITE}
+          target="_blank"
+          rel="noreferrer"
+          className={cn("mt-4 inline-flex min-h-12 items-center gap-2 rounded-full border border-secondary px-6 font-bold text-secondary", focus)}
+        >
+          {t("festivalSite")}
+          <ArrowUpRight className="size-5 rtl:-scale-x-100" aria-hidden="true" />
+        </a>
+      </section>
+
+      <nav aria-label={t("categoriesLabel")} className="-mx-4 mt-8 flex gap-2 overflow-x-auto border-t px-4 py-5">
         <Link to="/discover" search={{}} className={cn(chip, !cat ? "border-secondary bg-secondary text-secondary-foreground" : "text-muted-foreground")}>
           {t("catAll")}
         </Link>
@@ -193,7 +227,7 @@ function DiscoverPage() {
         )}
       </section>
 
-      <section aria-labelledby="stops" className="-mx-4 bg-card px-4 pt-10 pb-12">
+      <section aria-labelledby="stops" className="-mx-4 bg-sand px-4 pt-12 pb-14">
         <p className={cn(kicker, "text-primary")}>{t("collectKicker")}</p>
         <h2 id="stops" className="mt-2 text-2xl font-extrabold text-secondary">
           {t("discoverExperiences")}

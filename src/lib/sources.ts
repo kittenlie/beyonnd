@@ -24,6 +24,9 @@ export const PLACE_SOURCES: Record<string, PlaceSources> = {
     lastVerified: ACCESSED,
     sources: [
       s("Tel Moreeb", VISIT, "https://visitabudhabi.ae/en/things-to-do/nature-and-wildlife/natural-wonders/tel-moreeb", "Height over 300 m, 50° incline, first climbed by drivers in 2001, Moreeb Hill Climb, open year-round, paved road, climbing on foot."),
+      s("Liwa International Festival 2027 to take place in Al Dhafra Region", "Abu Dhabi Media Office", "https://www.mediaoffice.abudhabi/en/arts-culture/under-the-patronage-of-hamdan-bin-zayed-liwa-international-festival-2027-liwa-2027-to-take-place-in-al-dhafra-region/", "Discover festival guide: 11 Dec 2026 to 2 Jan 2027 at Liwa desert, held around Tal Moreeb since 2001, heritage, sport, entertainment and family activities, Liwa Village."),
+      s("Liwa International Festival", VISIT, "https://visitabudhabi.ae/en/events/liwa-international-festival", "Discover festival guide: motorsport at Tal Moreeb, falconry competitions, craft souk workshops (perfume-making, henna, weaving, coffee), Liwa forts open as cultural cafés."),
+      s("Plan Your Visit", "Liwa Village (official site)", "https://liwavillage.ae/en/visit-us", "Discover festival guide: Liwa Village hours, Sunday to Thursday 4pm to midnight, Friday and Saturday 4pm to 2am."),
       s("The Empty Quarter", VISIT, "https://visitabudhabi.ae/en/plan-your-trip/article-hub/the-empty-quarter", "The name means Terrifying Mountain."),
       s("Desert Traditions itinerary", VISIT, "https://visitabudhabi.ae/en/things-to-do/itineraries/desert-traditions", "Liwa is about 250 km, 2.5 to 3 hours, from Abu Dhabi city."),
     ],

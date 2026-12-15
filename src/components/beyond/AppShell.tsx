@@ -70,26 +70,23 @@ export function AppShell({ role, userId, items, wide = false, children }: AppShe
     <div className="flex min-h-screen flex-col bg-background">
       <header
         className={cn(
-          "sticky top-0 z-30 border-b shadow-soft print:hidden",
-          staffLook ? "border-secondary bg-secondary text-secondary-foreground" : "bg-background text-secondary",
+          "sticky top-0 z-30 border-b print:hidden",
+          staffLook ? "border-secondary bg-secondary text-secondary-foreground" : "bg-background/95 text-secondary backdrop-blur",
         )}
       >
         <div
           className={cn(
-            "mx-auto grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-4 py-2",
+            "mx-auto grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-4 py-2.5",
             wide ? "max-w-5xl" : "max-w-md",
           )}
         >
           <div className="flex min-w-0 items-center gap-3">
             <Wordmark className="text-lg" />
-            <span
-              className={cn(
-                "truncate rounded-full border px-2.5 py-0.5 text-sm font-semibold",
-                staffLook ? "border-secondary-foreground/40" : "border-border text-muted-foreground",
-              )}
-            >
-              {t(ROLE_LABEL[role])}
-            </span>
+            {role !== "visitor" && (
+              <span className={cn("eyebrow truncate", staffLook ? "opacity-80" : "text-muted-foreground")}>
+                {t(ROLE_LABEL[role])}
+              </span>
+            )}
           </div>
           <div className="flex shrink-0 items-center gap-2">
             <LanguageToggle className="px-3" />
@@ -150,8 +147,8 @@ export function AppShell({ role, userId, items, wide = false, children }: AppShe
                 key={item.labelKey}
                 to={item.to}
                 activeOptions={{ exact: item.exact ?? false }}
-                className="inline-flex min-h-11 items-center gap-2 rounded-full px-4 font-semibold text-muted-foreground hover:bg-card"
-                activeProps={{ className: "bg-card text-primary" }}
+                className="inline-flex min-h-11 items-center gap-2 rounded-full px-4 font-semibold text-muted-foreground hover:bg-sand/60"
+                activeProps={{ className: "bg-secondary text-secondary-foreground hover:bg-secondary" }}
               >
                 <item.icon className="size-5 shrink-0" aria-hidden="true" />
                 {t(item.labelKey)}
@@ -167,7 +164,7 @@ export function AppShell({ role, userId, items, wide = false, children }: AppShe
 
       <nav
         aria-label={t("mainNav")}
-        className={cn("fixed inset-x-0 bottom-0 z-30 border-t bg-background shadow-nav print:hidden", wide && "md:hidden")}
+        className={cn("fixed inset-x-0 bottom-0 z-30 border-t bg-background/95 backdrop-blur print:hidden", wide && "md:hidden")}
       >
         <div
           className={cn("mx-auto grid", wide ? "max-w-5xl" : "max-w-md")}
@@ -178,10 +175,13 @@ export function AppShell({ role, userId, items, wide = false, children }: AppShe
               key={item.labelKey}
               to={item.to}
               activeOptions={{ exact: item.exact ?? false }}
-              className="tap-bounce flex min-h-16 min-w-0 flex-col items-center justify-center gap-1 px-1 text-[0.8125rem] font-semibold text-muted-foreground"
-              activeProps={{ className: "text-primary [&>svg]:animate-pop" }}
+              className="relative flex min-h-16 min-w-0 flex-col items-center justify-center gap-1 px-1 text-[0.8125rem] font-semibold text-muted-foreground"
+              activeProps={{
+                className:
+                  "text-primary before:absolute before:top-0 before:h-0.5 before:w-10 before:rounded-full before:bg-primary",
+              }}
             >
-              <item.icon className="size-6 shrink-0" aria-hidden="true" />
+              <item.icon className="size-[1.375rem] shrink-0" aria-hidden="true" strokeWidth={1.75} />
               <span className="max-w-full truncate">{t(item.labelKey)}</span>
             </Link>
           ))}
