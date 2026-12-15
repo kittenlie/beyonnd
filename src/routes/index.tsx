@@ -87,7 +87,8 @@ function Onboarding() {
               setLang("ar");
               setStep("intro");
             }}
-            className="min-h-16 rounded-2xl border-2 border-gold bg-background px-6 text-xl font-bold text-secondary transition-colors hover:bg-card focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-gold font-['IBM_Plex_Sans_Arabic',sans-serif]"
+            className="min-h-16 rounded-2xl border-2 border-gold bg-background px-6 text-xl font-bold text-secondary transition-colors hover:bg-card focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-gold"
+            style={{ fontFamily: '"IBM Plex Sans Arabic", sans-serif' }}
           >
             العربية
           </button>

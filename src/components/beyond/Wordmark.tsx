@@ -7,10 +7,8 @@ export function Wordmark({ className }: { className?: string }) {
       role="img"
       aria-label="BEYOND"
       dir="ltr"
-      className={cn(
-        "inline-flex items-center font-extrabold tracking-[0.28em] leading-none font-[Manrope,sans-serif]",
-        className,
-      )}
+      style={{ fontFamily: "Manrope, sans-serif" }}
+      className={cn("inline-flex items-center font-extrabold tracking-[0.28em] leading-none", className)}
     >
       <span aria-hidden="true">BEY</span>
       <svg
@@ -39,7 +37,12 @@ export function Wordmark({ className }: { className?: string }) {
 /** Arabic wordmark. */
 export function WordmarkAr({ className }: { className?: string }) {
   return (
-    <span lang="ar" dir="rtl" className={cn("font-bold leading-none font-['IBM_Plex_Sans_Arabic',sans-serif]", className)}>
+    <span
+      lang="ar"
+      dir="rtl"
+      style={{ fontFamily: '"IBM Plex Sans Arabic", sans-serif' }}
+      className={cn("font-bold leading-none", className)}
+    >
       بيوند
     </span>
   );
