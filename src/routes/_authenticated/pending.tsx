@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
-import { Link, createFileRoute } from "@tanstack/react-router";
-import { ArrowRight, Hourglass } from "lucide-react";
+import { Link, createFileRoute, useNavigate } from "@tanstack/react-router";
+import { ArrowRight, HeartHandshake, Hourglass, RefreshCw } from "lucide-react";
 
 import { ROLE_LABEL } from "@/components/beyond/AppShell";
 import { LanguageToggle } from "@/components/beyond/LanguageToggle";
@@ -29,6 +29,15 @@ function PendingPage() {
   const { data: profile } = useQuery(profileQueryOptions(user.id));
   const requests = roles.filter((r) => r.role !== "visitor" && r.status !== "active");
   const waiting = requests.filter((r) => r.status === "pending");
+  const staffWaiting = waiting.some((r) => r.role === "staff");
+  const navigate = useNavigate();
+  const rolesQuery = useQuery(rolesQueryOptions(user.id));
+
+  // An approval can arrive while this screen is open: look again, and go straight in once it has.
+  async function checkAgain() {
+    const fresh = await rolesQuery.refetch();
+    if (fresh.data?.some((r) => r.role === "staff" && r.status === "active")) await navigate({ to: "/staff" });
+  }
 
   return (
     <div className="mx-auto flex min-h-screen max-w-md flex-col px-4 py-4">
@@ -38,10 +47,52 @@ function PendingPage() {
       </header>
       <main className="flex flex-1 flex-col justify-center py-8">
         <div className="animate-card-in rounded-2xl border bg-card p-6">
-          <span className="flex size-14 items-center justify-center rounded-full border-2 border-gold text-secondary">
-            <Hourglass className="size-6" aria-hidden="true" />
+          <span
+            className={
+              staffWaiting
+                ? "flex size-16 animate-gentle-bob items-center justify-center rounded-full border-2 border-gold bg-secondary text-secondary-foreground shadow-soft"
+                : "flex size-14 items-center justify-center rounded-full border-2 border-gold text-secondary"
+            }
+          >
+            {staffWaiting ? (
+              <HeartHandshake className="size-7" aria-hidden="true" />
+            ) : (
+              <Hourglass className="size-6" aria-hidden="true" />
+            )}
           </span>
-          <h1 className="mt-5 text-2xl font-extrabold text-secondary">{t("pendingTitle")}</h1>
+          <h1 className="mt-5 text-2xl font-extrabold text-secondary">
+            {t(staffWaiting ? "staffWaitTitle" : "pendingTitle")}
+          </h1>
+          {staffWaiting && (
+            <div data-testid="staff-waiting">
+              <p className="mt-3 text-foreground">{t("staffWaitBody")}</p>
+              <ol className="mt-4 space-y-3">
+                {(["staffWaitStep1", "staffWaitStep2", "staffWaitStep3"] as const).map((step, index) => (
+                  <li key={step} className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-3">
+                    <span
+                      className={
+                        index === 0
+                          ? "flex size-9 items-center justify-center rounded-full bg-secondary font-bold text-secondary-foreground"
+                          : "flex size-9 items-center justify-center rounded-full border font-bold text-muted-foreground"
+                      }
+                    >
+                      {index + 1}
+                    </span>
+                    <span className={index === 0 ? "font-bold" : "text-muted-foreground"}>{t(step)}</span>
+                  </li>
+                ))}
+              </ol>
+              <button
+                type="button"
+                onClick={() => void checkAgain()}
+                disabled={rolesQuery.isFetching}
+                className="tap-bounce mt-5 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full border-2 border-secondary px-6 font-bold text-secondary disabled:opacity-60"
+              >
+                <RefreshCw className="size-5" aria-hidden="true" />
+                {rolesQuery.isFetching ? t("working") : t("checkAgain")}
+              </button>
+            </div>
+          )}
           {requests.length === 0 && <p className="mt-3 text-muted-foreground">{t("pendingNone")}</p>}
           <ul className="mt-4 space-y-4">
             {requests.map((r) => (

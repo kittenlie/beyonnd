@@ -70,7 +70,7 @@ export function AppShell({ role, userId, items, wide = false, children }: AppShe
     <div className="flex min-h-screen flex-col bg-background">
       <header
         className={cn(
-          "sticky top-0 z-30 border-b shadow-soft",
+          "sticky top-0 z-30 border-b shadow-soft print:hidden",
           staffLook ? "border-secondary bg-secondary text-secondary-foreground" : "bg-background text-secondary",
         )}
       >
@@ -167,7 +167,7 @@ export function AppShell({ role, userId, items, wide = false, children }: AppShe
 
       <nav
         aria-label={t("mainNav")}
-        className={cn("fixed inset-x-0 bottom-0 z-30 border-t bg-background shadow-nav", wide && "md:hidden")}
+        className={cn("fixed inset-x-0 bottom-0 z-30 border-t bg-background shadow-nav print:hidden", wide && "md:hidden")}
       >
         <div
           className={cn("mx-auto grid", wide ? "max-w-5xl" : "max-w-md")}

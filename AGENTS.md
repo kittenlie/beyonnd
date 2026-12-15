@@ -45,3 +45,8 @@ use the editor.
 - Visitor reads go through the query options in `src/lib/visitor.ts`; pure passport rules (pages, collection progress, tilt) live in `src/lib/passport.ts` with tests in `src/test/passport.test.ts`. Why: screens and the stamp-arrival watcher share one cache.
 - New-stamp detection lives only in `StampArrival`, mounted once in the visitor layout (live updates plus polling on My code). Why: one arrival flow, never two.
 - Elevation and motion use the `shadow-soft/lift/book/nav` tokens and the `animate-*` and `tap-bounce` utilities in `src/styles.css`. Why: one warm shadow and motion language.
+- Stamps and shifts are written only by the database functions `redeem_stamp`, `start_shift` and `end_shift` (service role), called from `src/lib/stamps.functions.ts`. Why: checks, token burn and audit log are one transaction.
+- Every stamp outcome is an `audit_log` row; the lockout counts `stamp_failed` rows. Why: the log is also the rate limiter.
+- Staff and owners see visitors only through `my_recent_stamps`. Why: no searching or browsing visitors.
+- Staff reads use `src/lib/staff.ts` (keys start `["staff", ...]`); pure scan and shift rules and refusal messages live in `src/lib/stamping.ts`, tested in `src/test/stamping.test.ts`. Why: one cache, one reason map.
+- `StampScanner` is shared by `/staff/scan` and `/business/scan`. Why: owners get the same scan screen.

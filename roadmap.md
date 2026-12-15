@@ -2,5 +2,6 @@
 
 - [ ] Later (planned by owner, not started): workers create visitor accounts on the spot with an ID code (e.g. 72646739), and visitors "sign in with ID code". Waits on the owner's go-ahead and details.
 - [ ] Native Arabic speaker review of every Arabic string before the demo (owner).
-- [ ] Two-phone test of a real stamp landing in the visitor's passport: waits on Prompt 3 (ambassador scanning and stamping).
+- [ ] Two-phone test of a real stamp landing in the visitor's passport (owner): needs the test ambassador account below.
 - [ ] Replace the 12 DEMO sample experiences and 4 DEMO collections with real places and stories (owner).
+- [ ] Approve futureivyleague@outlook.com as an ambassador and assign it to sample places for the two-phone test: waits on the owner signing up with that email (no such account yet).

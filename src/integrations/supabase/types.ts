@@ -825,6 +825,8 @@ export type Database = {
           would_return: Database["public"]["Enums"]["return_intent"]
         }[]
       }
+      close_stale_shifts: { Args: { _staff_id: string }; Returns: undefined }
+      end_shift: { Args: { _staff_id: string }; Returns: Json }
       experience_story: {
         Args: { _experience_id: string }
         Returns: {
@@ -840,7 +842,52 @@ export type Database = {
         }
         Returns: boolean
       }
+      my_recent_stamps: {
+        Args: { _experience_id: string; _shift_id: string }
+        Returns: {
+          first_name: string
+          id: string
+          issued_at: string
+          method: Database["public"]["Enums"]["stamp_method"]
+        }[]
+      }
+      my_shift_timeline: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          ended_at: string
+          experience_id: string
+          shift_id: string
+          stamp_count: number
+          started_at: string
+          title_ar: string
+          title_en: string
+        }[]
+      }
+      my_staff_totals: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          finished_seconds: number
+          finished_shifts: number
+          places_covered: number
+          stamps_issued: number
+        }[]
+      }
       own_feedback_business: { Args: { _feedback_id: string }; Returns: string }
+      redeem_stamp: {
+        Args: {
+          _actor_id: string
+          _beyond_id: string
+          _code: string
+          _method: Database["public"]["Enums"]["stamp_method"]
+          _owner_experience_id: string
+          _token_hash: string
+        }
+        Returns: Json
+      }
+      start_shift: {
+        Args: { _experience_id: string; _staff_id: string }
+        Returns: Json
+      }
       verified_business_rows: {
         Args: Record<PropertyKey, never>
         Returns: {

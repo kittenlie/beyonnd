@@ -34,6 +34,7 @@ import { Route as AuthenticatedBusinessIndexRouteImport } from './routes/_authen
 import { Route as AuthenticatedBusinessExperiencesRouteImport } from './routes/_authenticated/business/experiences'
 import { Route as AuthenticatedBusinessFeedbackRouteImport } from './routes/_authenticated/business/feedback'
 import { Route as AuthenticatedBusinessProfileRouteImport } from './routes/_authenticated/business/profile'
+import { Route as AuthenticatedBusinessScanRouteImport } from './routes/_authenticated/business/scan'
 import { Route as AuthenticatedStaffIndexRouteImport } from './routes/_authenticated/staff/index'
 import { Route as AuthenticatedStaffRecordRouteImport } from './routes/_authenticated/staff/record'
 import { Route as AuthenticatedStaffScanRouteImport } from './routes/_authenticated/staff/scan'
@@ -177,6 +178,12 @@ const AuthenticatedBusinessProfileRoute =
     path: '/profile',
     getParentRoute: () => AuthenticatedBusinessRouteRoute,
   } as any)
+const AuthenticatedBusinessScanRoute =
+  AuthenticatedBusinessScanRouteImport.update({
+    id: '/scan',
+    path: '/scan',
+    getParentRoute: () => AuthenticatedBusinessRouteRoute,
+  } as any)
 const AuthenticatedStaffIndexRoute = AuthenticatedStaffIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -222,6 +229,7 @@ export interface FileRoutesByFullPath {
   '/business/experiences': typeof AuthenticatedBusinessExperiencesRoute
   '/business/feedback': typeof AuthenticatedBusinessFeedbackRoute
   '/business/profile': typeof AuthenticatedBusinessProfileRoute
+  '/business/scan': typeof AuthenticatedBusinessScanRoute
   '/staff/record': typeof AuthenticatedStaffRecordRoute
   '/staff/scan': typeof AuthenticatedStaffScanRoute
   '/admin/': typeof AuthenticatedAdminIndexRoute
@@ -248,6 +256,7 @@ export interface FileRoutesByTo {
   '/business/experiences': typeof AuthenticatedBusinessExperiencesRoute
   '/business/feedback': typeof AuthenticatedBusinessFeedbackRoute
   '/business/profile': typeof AuthenticatedBusinessProfileRoute
+  '/business/scan': typeof AuthenticatedBusinessScanRoute
   '/staff/record': typeof AuthenticatedStaffRecordRoute
   '/staff/scan': typeof AuthenticatedStaffScanRoute
   '/admin': typeof AuthenticatedAdminIndexRoute
@@ -280,6 +289,7 @@ export interface FileRoutesById {
   '/_authenticated/business/experiences': typeof AuthenticatedBusinessExperiencesRoute
   '/_authenticated/business/feedback': typeof AuthenticatedBusinessFeedbackRoute
   '/_authenticated/business/profile': typeof AuthenticatedBusinessProfileRoute
+  '/_authenticated/business/scan': typeof AuthenticatedBusinessScanRoute
   '/_authenticated/staff/record': typeof AuthenticatedStaffRecordRoute
   '/_authenticated/staff/scan': typeof AuthenticatedStaffScanRoute
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
@@ -311,6 +321,7 @@ export interface FileRouteTypes {
     | '/business/experiences'
     | '/business/feedback'
     | '/business/profile'
+    | '/business/scan'
     | '/staff/record'
     | '/staff/scan'
     | '/admin/'
@@ -337,6 +348,7 @@ export interface FileRouteTypes {
     | '/business/experiences'
     | '/business/feedback'
     | '/business/profile'
+    | '/business/scan'
     | '/staff/record'
     | '/staff/scan'
     | '/admin'
@@ -368,6 +380,7 @@ export interface FileRouteTypes {
     | '/_authenticated/business/experiences'
     | '/_authenticated/business/feedback'
     | '/_authenticated/business/profile'
+    | '/_authenticated/business/scan'
     | '/_authenticated/staff/record'
     | '/_authenticated/staff/scan'
     | '/_authenticated/admin/'
@@ -559,6 +572,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedBusinessProfileRouteImport
       parentRoute: typeof AuthenticatedBusinessRouteRoute
     }
+    '/_authenticated/business/scan': {
+      id: '/_authenticated/business/scan'
+      path: '/scan'
+      fullPath: '/business/scan'
+      preLoaderRoute: typeof AuthenticatedBusinessScanRouteImport
+      parentRoute: typeof AuthenticatedBusinessRouteRoute
+    }
     '/_authenticated/staff/': {
       id: '/_authenticated/staff/'
       path: '/'
@@ -643,6 +663,7 @@ interface AuthenticatedBusinessRouteRouteChildren {
   AuthenticatedBusinessExperiencesRoute: typeof AuthenticatedBusinessExperiencesRoute
   AuthenticatedBusinessFeedbackRoute: typeof AuthenticatedBusinessFeedbackRoute
   AuthenticatedBusinessProfileRoute: typeof AuthenticatedBusinessProfileRoute
+  AuthenticatedBusinessScanRoute: typeof AuthenticatedBusinessScanRoute
   AuthenticatedBusinessIndexRoute: typeof AuthenticatedBusinessIndexRoute
 }
 
@@ -652,6 +673,7 @@ const AuthenticatedBusinessRouteRouteChildren: AuthenticatedBusinessRouteRouteCh
       AuthenticatedBusinessExperiencesRoute,
     AuthenticatedBusinessFeedbackRoute: AuthenticatedBusinessFeedbackRoute,
     AuthenticatedBusinessProfileRoute: AuthenticatedBusinessProfileRoute,
+    AuthenticatedBusinessScanRoute: AuthenticatedBusinessScanRoute,
     AuthenticatedBusinessIndexRoute: AuthenticatedBusinessIndexRoute,
   }
 

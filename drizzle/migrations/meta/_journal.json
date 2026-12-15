@@ -15,6 +15,13 @@
       "when": 1797325833145,
       "tag": "0001_story_lock_and_stamp_live_updates",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797327447238,
+      "tag": "0002_staff_shifts_and_redeem_stamp",
+      "breakpoints": true
     }
   ]
 }

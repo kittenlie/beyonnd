@@ -2,6 +2,7 @@ import { Outlet, createFileRoute, redirect } from "@tanstack/react-router";
 import { ClipboardList, House, ScanLine } from "lucide-react";
 
 import { AppShell, type NavItem } from "@/components/beyond/AppShell";
+import { ShiftBar } from "@/components/beyond/ShiftBar";
 import { rolesQueryOptions } from "@/lib/account";
 import { roleAccess } from "@/lib/roles";
 
@@ -26,6 +27,7 @@ function Layout() {
   const { user } = Route.useRouteContext();
   return (
     <AppShell role="staff" userId={user.id} items={items}>
+      <ShiftBar userId={user.id} />
       <Outlet />
     </AppShell>
   );
