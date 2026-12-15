@@ -234,6 +234,7 @@ function ArrivalFlow({ stampId, experience, stampedIds, liveIds, userId, email, 
                   businessId={experience.business_id}
                   isMinor={profile?.is_minor ?? true}
                   onDone={() => setStep("thanks")}
+                  onSkip={onClose}
                 />
               </>
             )}

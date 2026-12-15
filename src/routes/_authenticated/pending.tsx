@@ -115,6 +115,14 @@ function PendingPage() {
             <p className="mt-4 text-foreground">{t("pendingMinor")}</p>
           )}
         </div>
+        {waiting.some((r) => r.role === "business") && (
+          <Link
+            to="/business/profile"
+            className="mt-6 inline-flex min-h-12 items-center justify-center rounded-full border-2 border-secondary px-6 font-bold text-secondary"
+          >
+            {t("addBusinessDetails")}
+          </Link>
+        )}
         <Link
           to="/passport"
           onClick={() => markPendingSeen(user.id)}

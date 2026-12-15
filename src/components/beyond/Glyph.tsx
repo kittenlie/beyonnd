@@ -37,6 +37,8 @@ const GLYPHS: Record<string, LucideIcon> = {
   Wheat,
 };
 
+export const GLYPH_NAMES = Object.keys(GLYPHS);
+
 /** The bold glyph in the middle of a stamp, chosen by name. Unknown names get a plain stamp. */
 export function Glyph({ glyph, ...props }: { glyph: string | null | undefined } & LucideProps) {
   const Icon = (glyph ? GLYPHS[glyph] : undefined) ?? Stamp;

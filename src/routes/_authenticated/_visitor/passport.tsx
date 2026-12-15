@@ -1,15 +1,21 @@
-import { useSuspenseQuery } from "@tanstack/react-query";
+import { useQuery, useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 
 import { CollectionsRow, type CollectionItem } from "@/components/beyond/CollectionsRow";
+import { ExperienceCard } from "@/components/beyond/ExperienceCard";
 import { PassportCover, PassportPages, type PassportSlot } from "@/components/beyond/Passport";
 import { ProgressRing } from "@/components/beyond/ProgressRing";
 import { ExperienceNotFound, RouteError } from "@/components/beyond/RouteStates";
 import { profileQueryOptions } from "@/lib/account";
 import { useI18n } from "@/lib/i18n/I18nProvider";
-import { collectionProgress, localized, paginate } from "@/lib/passport";
-import { collectionsQueryOptions, liveExperiencesQueryOptions, myStampsQueryOptions } from "@/lib/visitor";
+import { collectionProgress, localized, nextStops, paginate } from "@/lib/passport";
+import {
+  collectionsQueryOptions,
+  liveExperiencesQueryOptions,
+  myStampsQueryOptions,
+  publicBusinessesQueryOptions,
+} from "@/lib/visitor";
 
 const OPEN_KEY = "beyond_passport_open";
 
@@ -51,6 +57,7 @@ function PassportPage() {
   const { data: collectionData } = useSuspenseQuery(collectionsQueryOptions());
   const { data: profile } = useSuspenseQuery(profileQueryOptions(user.id));
 
+  const { data: businesses = [] } = useQuery(publicBusinessesQueryOptions());
   const [open, setOpen] = useState(() => {
     try {
       return sessionStorage.getItem(OPEN_KEY) === "1";
@@ -96,6 +103,24 @@ function PassportPage() {
     ];
   });
 
+  // Rule-based, not AI: two unstamped places, from a category and area not visited yet where possible.
+  const stops =
+    collected === 0
+      ? []
+      : nextStops(
+          experiences.map((experience) => {
+            const business = businesses.find((item) => item.id === experience.business_id);
+            return {
+              id: experience.id,
+              category: business?.category ?? experience.destination?.category ?? null,
+              area: experience.destination_id ?? business?.area ?? null,
+              experience,
+              business,
+            };
+          }),
+          new Set(stampedAt.keys()),
+        );
+
   return (
     <div className="space-y-6">
       <h1 className="sr-only">{t("navPassport")}</h1>
@@ -139,6 +164,30 @@ function PassportPage() {
         />
       )}
       {open && total === 0 && <p className="text-center text-muted-foreground">{t("noLiveExperiences")}</p>}
+
+      {stops.length > 0 && (
+        <section aria-labelledby="next-stop" data-testid="next-stop">
+          <h2 id="next-stop" className="text-lg font-extrabold text-secondary">
+            {t("nextStop")}
+          </h2>
+          <p className="text-muted-foreground">{t("nextStopNote")}</p>
+          <ul className="mt-3 space-y-3">
+            {stops.map(({ experience, business }) => (
+              <li key={experience.id}>
+                <ExperienceCard
+                  id={experience.id}
+                  title={localized(lang, experience.title_en, experience.title_ar).text}
+                  glyph={experience.stamp_glyph}
+                  business={localized(lang, business?.name_en, business?.name_ar).text}
+                  area={localized(lang, experience.destination?.name_en, experience.destination?.name_ar).text}
+                  isDemo={experience.is_demo}
+                  unverified={experience.destination ? !experience.destination.is_verified : false}
+                />
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
     </div>
   );
 }

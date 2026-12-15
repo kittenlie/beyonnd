@@ -54,6 +54,25 @@ export type Database = {
           },
         ]
       }
+      app_settings: {
+        Row: {
+          key: string
+          updated_at: string
+          value: NonNullable<Json>
+        }
+        ComputedFields: never
+        Insert: {
+          key: string
+          updated_at?: string
+          value: NonNullable<Json>
+        }
+        Update: {
+          key?: string
+          updated_at?: string
+          value?: NonNullable<Json>
+        }
+        Relationships: []
+      }
       audit_log: {
         Row: {
           action: string
@@ -104,6 +123,8 @@ export type Database = {
           name_ar: string | null
           name_en: string | null
           owner_id: string
+          photo_paths: string[]
+          rejection_reason: string | null
           status: Database["public"]["Enums"]["business_status"]
         }
         ComputedFields: never
@@ -122,6 +143,8 @@ export type Database = {
           name_ar?: string | null
           name_en?: string | null
           owner_id: string
+          photo_paths?: string[]
+          rejection_reason?: string | null
           status?: Database["public"]["Enums"]["business_status"]
         }
         Update: {
@@ -139,6 +162,8 @@ export type Database = {
           name_ar?: string | null
           name_en?: string | null
           owner_id?: string
+          photo_paths?: string[]
+          rejection_reason?: string | null
           status?: Database["public"]["Enums"]["business_status"]
         }
         Relationships: [
@@ -197,6 +222,7 @@ export type Database = {
           glyph: string | null
           id: string
           is_demo: boolean
+          is_paused: boolean
           name_ar: string | null
           name_en: string | null
         }
@@ -206,6 +232,7 @@ export type Database = {
           glyph?: string | null
           id?: string
           is_demo?: boolean
+          is_paused?: boolean
           name_ar?: string | null
           name_en?: string | null
         }
@@ -214,6 +241,7 @@ export type Database = {
           glyph?: string | null
           id?: string
           is_demo?: boolean
+          is_paused?: boolean
           name_ar?: string | null
           name_en?: string | null
         }
@@ -268,6 +296,7 @@ export type Database = {
           created_at: string
           id: string
           is_demo: boolean
+          is_paused: boolean
           is_verified: boolean
           maps_url: string | null
           name_ar: string | null
@@ -283,6 +312,7 @@ export type Database = {
           created_at?: string
           id?: string
           is_demo?: boolean
+          is_paused?: boolean
           is_verified?: boolean
           maps_url?: string | null
           name_ar?: string | null
@@ -297,6 +327,7 @@ export type Database = {
           created_at?: string
           id?: string
           is_demo?: boolean
+          is_paused?: boolean
           is_verified?: boolean
           maps_url?: string | null
           name_ar?: string | null
@@ -530,6 +561,7 @@ export type Database = {
           display_name: string
           guardian_consent_at: string | null
           id: string
+          is_demo: boolean
           is_minor: boolean
           is_youth: boolean
           language: string
@@ -541,6 +573,7 @@ export type Database = {
           display_name: string
           guardian_consent_at?: string | null
           id: string
+          is_demo?: boolean
           is_minor?: boolean
           is_youth?: boolean
           language?: string
@@ -551,6 +584,7 @@ export type Database = {
           display_name?: string
           guardian_consent_at?: string | null
           id?: string
+          is_demo?: boolean
           is_minor?: boolean
           is_youth?: boolean
           language?: string
@@ -825,8 +859,17 @@ export type Database = {
           would_return: Database["public"]["Enums"]["return_intent"]
         }[]
       }
+      business_photos: { Args: { _business_id: string }; Returns: string[] }
+      business_stamp_days: {
+        Args: { _business_id: string }
+        Returns: {
+          day: string
+          stamps: number
+        }[]
+      }
       close_stale_shifts: { Args: { _staff_id: string }; Returns: undefined }
       end_shift: { Args: { _staff_id: string }; Returns: Json }
+      evidence_counts: { Args: { _include_demo: boolean }; Returns: Json }
       experience_story: {
         Args: { _experience_id: string }
         Returns: {
@@ -841,6 +884,17 @@ export type Database = {
           _user_id: string
         }
         Returns: boolean
+      }
+      has_role_request: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
+      load_demo_data: {
+        Args: { _owner: string; _staff: string; _visitor: string }
+        Returns: undefined
       }
       my_recent_stamps: {
         Args: { _experience_id: string; _shift_id: string }
@@ -884,6 +938,7 @@ export type Database = {
         }
         Returns: Json
       }
+      remove_demo_data: { Args: Record<PropertyKey, never>; Returns: string[] }
       start_shift: {
         Args: { _experience_id: string; _staff_id: string }
         Returns: Json

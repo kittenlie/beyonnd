@@ -9,7 +9,7 @@ export const liveExperiencesQueryOptions = () =>
       const { data, error } = await supabase
         .from("experiences")
         .select(
-          "id, business_id, title_en, title_ar, description_en, description_ar, how_to_en, how_to_ar, stamp_glyph, is_demo, destination:destinations(name_en, name_ar, region_en, region_ar, maps_url, is_verified)",
+          "id, business_id, title_en, title_ar, description_en, description_ar, how_to_en, how_to_ar, stamp_glyph, is_demo, destination_id, destination:destinations(id, name_en, name_ar, region_en, region_ar, category, maps_url, is_verified)",
         )
         .eq("status", "live")
         .order("created_at")
@@ -42,7 +42,12 @@ export const collectionsQueryOptions = () =>
     queryKey: ["collections"],
     queryFn: async () => {
       const [collections, links] = await Promise.all([
-        supabase.from("collections").select("id, name_en, name_ar, glyph, is_demo").order("created_at").order("id"),
+        supabase
+          .from("collections")
+          .select("id, name_en, name_ar, glyph, is_demo")
+          .eq("is_paused", false)
+          .order("created_at")
+          .order("id"),
         supabase.from("collection_experiences").select("collection_id, experience_id"),
       ]);
       if (collections.error) throw collections.error;
@@ -98,6 +103,21 @@ export const publicBusinessQueryOptions = (businessId: string) =>
         .select("id, name_en, name_ar, area, maps_url, is_demo")
         .eq("id", businessId)
         .maybeSingle();
+      if (error) throw error;
+      return data;
+    },
+    staleTime: 60_000,
+  });
+
+/** Verified businesses, public fields only. */
+export const publicBusinessesQueryOptions = () =>
+  queryOptions({
+    queryKey: ["business-public", "all"],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("businesses_public")
+        .select("id, name_en, name_ar, category, area, is_demo")
+        .limit(1000);
       if (error) throw error;
       return data;
     },

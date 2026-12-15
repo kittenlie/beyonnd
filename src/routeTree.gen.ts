@@ -39,6 +39,7 @@ import { Route as AuthenticatedStaffIndexRouteImport } from './routes/_authentic
 import { Route as AuthenticatedStaffRecordRouteImport } from './routes/_authenticated/staff/record'
 import { Route as AuthenticatedStaffScanRouteImport } from './routes/_authenticated/staff/scan'
 import { Route as AuthenticatedVisitorExperienceExperienceIdRouteImport } from './routes/_authenticated/_visitor/experience.$experienceId'
+import { Route as AuthenticatedVisitorPlaceDestinationIdRouteImport } from './routes/_authenticated/_visitor/place.$destinationId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -206,6 +207,12 @@ const AuthenticatedVisitorExperienceExperienceIdRoute =
     path: '/experience/$experienceId',
     getParentRoute: () => AuthenticatedVisitorRouteRoute,
   } as any)
+const AuthenticatedVisitorPlaceDestinationIdRoute =
+  AuthenticatedVisitorPlaceDestinationIdRouteImport.update({
+    id: '/place/$destinationId',
+    path: '/place/$destinationId',
+    getParentRoute: () => AuthenticatedVisitorRouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -236,6 +243,7 @@ export interface FileRoutesByFullPath {
   '/business/': typeof AuthenticatedBusinessIndexRoute
   '/staff/': typeof AuthenticatedStaffIndexRoute
   '/experience/$experienceId': typeof AuthenticatedVisitorExperienceExperienceIdRoute
+  '/place/$destinationId': typeof AuthenticatedVisitorPlaceDestinationIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -263,6 +271,7 @@ export interface FileRoutesByTo {
   '/business': typeof AuthenticatedBusinessIndexRoute
   '/staff': typeof AuthenticatedStaffIndexRoute
   '/experience/$experienceId': typeof AuthenticatedVisitorExperienceExperienceIdRoute
+  '/place/$destinationId': typeof AuthenticatedVisitorPlaceDestinationIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -296,6 +305,7 @@ export interface FileRoutesById {
   '/_authenticated/business/': typeof AuthenticatedBusinessIndexRoute
   '/_authenticated/staff/': typeof AuthenticatedStaffIndexRoute
   '/_authenticated/_visitor/experience/$experienceId': typeof AuthenticatedVisitorExperienceExperienceIdRoute
+  '/_authenticated/_visitor/place/$destinationId': typeof AuthenticatedVisitorPlaceDestinationIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -328,6 +338,7 @@ export interface FileRouteTypes {
     | '/business/'
     | '/staff/'
     | '/experience/$experienceId'
+    | '/place/$destinationId'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -355,6 +366,7 @@ export interface FileRouteTypes {
     | '/business'
     | '/staff'
     | '/experience/$experienceId'
+    | '/place/$destinationId'
   id:
     | '__root__'
     | '/'
@@ -387,6 +399,7 @@ export interface FileRouteTypes {
     | '/_authenticated/business/'
     | '/_authenticated/staff/'
     | '/_authenticated/_visitor/experience/$experienceId'
+    | '/_authenticated/_visitor/place/$destinationId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -607,6 +620,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedVisitorExperienceExperienceIdRouteImport
       parentRoute: typeof AuthenticatedVisitorRouteRoute
     }
+    '/_authenticated/_visitor/place/$destinationId': {
+      id: '/_authenticated/_visitor/place/$destinationId'
+      path: '/place/$destinationId'
+      fullPath: '/place/$destinationId'
+      preLoaderRoute: typeof AuthenticatedVisitorPlaceDestinationIdRouteImport
+      parentRoute: typeof AuthenticatedVisitorRouteRoute
+    }
   }
 }
 
@@ -617,6 +637,7 @@ interface AuthenticatedVisitorRouteRouteChildren {
   AuthenticatedVisitorPrivacyRoute: typeof AuthenticatedVisitorPrivacyRoute
   AuthenticatedVisitorProfileRoute: typeof AuthenticatedVisitorProfileRoute
   AuthenticatedVisitorExperienceExperienceIdRoute: typeof AuthenticatedVisitorExperienceExperienceIdRoute
+  AuthenticatedVisitorPlaceDestinationIdRoute: typeof AuthenticatedVisitorPlaceDestinationIdRoute
 }
 
 const AuthenticatedVisitorRouteRouteChildren: AuthenticatedVisitorRouteRouteChildren =
@@ -628,6 +649,8 @@ const AuthenticatedVisitorRouteRouteChildren: AuthenticatedVisitorRouteRouteChil
     AuthenticatedVisitorProfileRoute: AuthenticatedVisitorProfileRoute,
     AuthenticatedVisitorExperienceExperienceIdRoute:
       AuthenticatedVisitorExperienceExperienceIdRoute,
+    AuthenticatedVisitorPlaceDestinationIdRoute:
+      AuthenticatedVisitorPlaceDestinationIdRoute,
   }
 
 const AuthenticatedVisitorRouteRouteWithChildren =

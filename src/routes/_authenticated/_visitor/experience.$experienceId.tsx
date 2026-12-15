@@ -206,6 +206,7 @@ function ExperiencePage() {
                 businessId={experience.business_id}
                 isMinor={profile?.is_minor ?? true}
                 onDone={() => setFeedbackOpen(false)}
+                onSkip={() => setFeedbackOpen(false)}
               />
             </div>
           </DrawerContent>

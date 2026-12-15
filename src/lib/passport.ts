@@ -71,3 +71,48 @@ export function formatDate(lang: Lang, iso: string): string {
 export function formatCode(code: string): string {
   return `${code.slice(0, 3)} ${code.slice(3)}`;
 }
+
+export interface StopCandidate {
+  id: string;
+  category: string | null;
+  area: string | null;
+}
+
+/**
+ * "Next stop" is a plain rule, not AI: live experiences the visitor has not stamped,
+ * preferring a category and an area they have not been to yet. Ties keep the listed order.
+ */
+export function nextStops<T extends StopCandidate>(
+  experiences: readonly T[],
+  stampedIds: ReadonlySet<string>,
+  count = 2,
+): T[] {
+  const seenCategories = new Set<string>();
+  const seenAreas = new Set<string>();
+  for (const item of experiences) {
+    if (!stampedIds.has(item.id)) continue;
+    if (item.category) seenCategories.add(item.category);
+    if (item.area) seenAreas.add(item.area);
+  }
+  const left = experiences.filter((item) => !stampedIds.has(item.id));
+  const picks: T[] = [];
+  while (picks.length < count && left.length > 0) {
+    let best = 0;
+    let bestScore = -1;
+    left.forEach((item, index) => {
+      const score =
+        (item.category && !seenCategories.has(item.category) ? 2 : 0) +
+        (item.area && !seenAreas.has(item.area) ? 1 : 0);
+      if (score > bestScore) {
+        best = index;
+        bestScore = score;
+      }
+    });
+    const [pick] = left.splice(best, 1);
+    if (!pick) break;
+    picks.push(pick);
+    if (pick.category) seenCategories.add(pick.category);
+    if (pick.area) seenAreas.add(pick.area);
+  }
+  return picks;
+}

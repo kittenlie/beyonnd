@@ -21,8 +21,8 @@ export const Route = createFileRoute("/_authenticated/business")({
   beforeLoad: async ({ context }) => {
     const roles = await context.queryClient.ensureQueryData(rolesQueryOptions(context.user.id));
     const access = roleAccess(roles, "business");
-    if (access === "pending") throw redirect({ to: "/pending" });
-    if (access !== "active") throw redirect({ to: "/no-access" });
+    // A pending owner may fill in the business details; the database lets them touch nothing else.
+    if (access === "none") throw redirect({ to: "/no-access" });
   },
   component: Layout,
 });

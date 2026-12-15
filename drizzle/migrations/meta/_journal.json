@@ -22,6 +22,20 @@
       "when": 1797327447238,
       "tag": "0002_staff_shifts_and_redeem_stamp",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1797328695590,
+      "tag": "0003_business_admin_evidence_demo",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1797328708402,
+      "tag": "0004_business_photos_read",
+      "breakpoints": true
     }
   ]
 }

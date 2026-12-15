@@ -52,6 +52,25 @@ describe("scan token", () => {
   });
 });
 
+describe("next stop", () => {
+  const places = [
+    { id: "a", category: "oases", area: "liwa" },
+    { id: "b", category: "oases", area: "liwa" },
+    { id: "c", category: "islands", area: "dalma" },
+    { id: "d", category: "food", area: "liwa" },
+    { id: "e", category: "islands", area: "dalma" },
+  ];
+  it("suggests two unstamped places from a new category and area where possible", async () => {
+    const { nextStops } = await import("@/lib/passport");
+    expect(nextStops(places, new Set(["a"])).map((p) => p.id)).toEqual(["c", "d"]);
+  });
+  it("never suggests a stamped place and stops when nothing is left", async () => {
+    const { nextStops } = await import("@/lib/passport");
+    expect(nextStops(places, new Set(["a", "b", "c", "d"])).map((p) => p.id)).toEqual(["e"]);
+    expect(nextStops(places, new Set(places.map((p) => p.id)))).toEqual([]);
+  });
+});
+
 describe("translations", () => {
   it("shows the key instead of crashing when a text entry is missing", async () => {
     const { translate } = await import("@/lib/i18n/I18nProvider");
