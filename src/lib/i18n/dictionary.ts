@@ -498,6 +498,24 @@ export const en = {
   auditAll: "All",
   auditEmpty: "No entries match.",
   auditSystem: "System",
+  discoverKicker: "Explore Al Dhafra",
+  discoverHeadline: "West of everything you know",
+  discoverIntro:
+    "Al Dhafra is the wide western country of Abu Dhabi: dunes that run to the Empty Quarter, oasis villages under date palms, and islands that once lived on pearls. Start with a story, then go and see it.",
+  discoverInvite: "Read the first story",
+  storiesHeading: "Stories from the region",
+  storiesNote: "Illustrations stand in until real photographs are added.",
+  storiesEmpty: "No stories in this category yet.",
+  illustration: "Illustration",
+  demoEditorial: "DEMO editorial. Written as a sample and waiting to be checked by someone local.",
+  collectKicker: "Collect a stamp",
+  collectNote: "Stops where an ambassador stamps your passport.",
+  nextStory: "Next story",
+  storyAwaiting: "The story of this place hasn’t been written yet.",
+  calloutDidYouKnow: "Did you know?",
+  calloutNotice: "A detail worth noticing",
+  calloutHeritage: "Local heritage",
+  calloutLookFor: "What to look out for",
 } as const;
 
 export type DictKey = keyof typeof en;
@@ -994,6 +1012,24 @@ export const ar: Record<DictKey, string> = {
   auditAll: "الكل",
   auditEmpty: "لا قيود مطابقة.",
   auditSystem: "النظام",
+  discoverKicker: "اكتشف الظفرة",
+  discoverHeadline: "غربَ كل ما تعرفه",
+  discoverIntro:
+    "الظفرة هي الغرب الواسع من أبوظبي: كثبان تمتد إلى الربع الخالي، وقرى واحات في ظل النخيل، وجزر عاشت يومًا على اللؤلؤ. ابدأ بحكاية، ثم اذهب لتراها.",
+  discoverInvite: "اقرأ الحكاية الأولى",
+  storiesHeading: "حكايات من المنطقة",
+  storiesNote: "الرسوم التوضيحية مؤقتة إلى أن تُضاف صور حقيقية.",
+  storiesEmpty: "لا حكايات في هذه الفئة بعد.",
+  illustration: "رسم توضيحي",
+  demoEditorial: "محتوى تحريري تجريبي. كُتب كنموذج وبانتظار مراجعة من أهل المنطقة.",
+  collectKicker: "اجمع ختمًا",
+  collectNote: "محطات يختم فيها سفير جوازك.",
+  nextStory: "الحكاية التالية",
+  storyAwaiting: "لم تُكتب حكاية هذا المكان بعد.",
+  calloutDidYouKnow: "هل تعلم؟",
+  calloutNotice: "تفصيل يستحق الانتباه",
+  calloutHeritage: "تراث محلي",
+  calloutLookFor: "ما يستحق أن تبحث عنه",
 };
 
 export type Lang = "en" | "ar";
