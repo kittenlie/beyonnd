@@ -51,3 +51,10 @@ describe("scan token", () => {
     expect(hash).toBe(await hashScanToken(token));
   });
 });
+
+describe("translations", () => {
+  it("shows the key instead of crashing when a text entry is missing", async () => {
+    const { translate } = await import("@/lib/i18n/I18nProvider");
+    expect(translate("ar", "notARealKey" as never, { n: 1 })).toBe("notARealKey");
+  });
+});

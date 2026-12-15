@@ -18,7 +18,8 @@ interface I18nValue {
 const I18nContext = createContext<I18nValue | null>(null);
 
 export function translate(lang: Lang, key: DictKey, vars?: Record<string, string | number>) {
-  let text: string = dictionaries[lang][key];
+  // A screen can update a moment before the text list does; never let a missing entry blank the page.
+  let text: string = dictionaries[lang][key] ?? dictionaries.en[key] ?? key;
   if (vars) {
     for (const [name, value] of Object.entries(vars)) {
       text = text.replaceAll(`{${name}}`, String(value));
