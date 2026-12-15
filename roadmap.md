@@ -4,7 +4,7 @@
 - [ ] Native Arabic speaker review of every Arabic string before the demo (owner).
 - [ ] Two-phone test of a real stamp landing in the visitor's passport (owner): needs the test ambassador account below.
 - [ ] Replace the 12 DEMO sample experiences and 4 DEMO collections with real places and stories (owner).
-- [ ] Approve futureivyleague@outlook.com as an ambassador and assign it to sample places for the two-phone test: waits on the owner signing up with that email (no such account yet).
+- [ ] Make futureivyleague@outlook.com the Admin (owner request 15 Dec 2026, replaces the earlier plan to approve it as an ambassador): waits on the owner signing up with that email and confirming it (no such account yet).
 - [ ] Local fact-check of the six DEMO destination articles (English and Arabic), and real photographs of each place to replace the illustrations (owner).
 - Madinat Zayed needs a real, sourced stamp place and town history (its two sample stops are paused); Tal Moreeb's second stop is paused too.
 - Real photographs of each place from the owner to replace the illustrations.
