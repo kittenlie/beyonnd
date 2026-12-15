@@ -23,7 +23,7 @@ export const profileQueryOptions = (userId: string) =>
     queryFn: async () => {
       const { data, error } = await supabase
         .from("profiles")
-        .select("display_name, language, beyond_id, is_minor")
+        .select("display_name, language, beyond_id, is_minor, created_at")
         .eq("id", userId)
         .maybeSingle();
       if (error) throw error;

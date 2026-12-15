@@ -2,6 +2,8 @@ import { Outlet, createFileRoute, redirect } from "@tanstack/react-router";
 import { BookOpen, Compass, QrCode, UserRound } from "lucide-react";
 
 import { AppShell, type NavItem } from "@/components/beyond/AppShell";
+import { StampArrival } from "@/components/beyond/StampArrival";
+import { InkFilter } from "@/components/beyond/StampSeal";
 import { rolesQueryOptions } from "@/lib/account";
 import { roleAccess } from "@/lib/roles";
 
@@ -27,7 +29,9 @@ function Layout() {
   const { user } = Route.useRouteContext();
   return (
     <AppShell role="visitor" userId={user.id} items={items}>
+      <InkFilter />
       <Outlet />
+      <StampArrival userId={user.id} email={user.email} />
     </AppShell>
   );
 }

@@ -70,7 +70,7 @@ export function AppShell({ role, userId, items, wide = false, children }: AppShe
     <div className="flex min-h-screen flex-col bg-background">
       <header
         className={cn(
-          "sticky top-0 z-30 border-b",
+          "sticky top-0 z-30 border-b shadow-soft",
           staffLook ? "border-secondary bg-secondary text-secondary-foreground" : "bg-background text-secondary",
         )}
       >
@@ -167,7 +167,7 @@ export function AppShell({ role, userId, items, wide = false, children }: AppShe
 
       <nav
         aria-label={t("mainNav")}
-        className={cn("fixed inset-x-0 bottom-0 z-30 border-t bg-background", wide && "md:hidden")}
+        className={cn("fixed inset-x-0 bottom-0 z-30 border-t bg-background shadow-nav", wide && "md:hidden")}
       >
         <div
           className={cn("mx-auto grid", wide ? "max-w-5xl" : "max-w-md")}
@@ -178,8 +178,8 @@ export function AppShell({ role, userId, items, wide = false, children }: AppShe
               key={item.labelKey}
               to={item.to}
               activeOptions={{ exact: item.exact ?? false }}
-              className="flex min-h-16 min-w-0 flex-col items-center justify-center gap-1 px-1 text-[0.8125rem] font-semibold text-muted-foreground"
-              activeProps={{ className: "text-primary" }}
+              className="tap-bounce flex min-h-16 min-w-0 flex-col items-center justify-center gap-1 px-1 text-[0.8125rem] font-semibold text-muted-foreground"
+              activeProps={{ className: "text-primary [&>svg]:animate-pop" }}
             >
               <item.icon className="size-6 shrink-0" aria-hidden="true" />
               <span className="max-w-full truncate">{t(item.labelKey)}</span>

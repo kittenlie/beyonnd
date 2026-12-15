@@ -22,6 +22,7 @@ import { Route as AuthenticatedStaffRouteRouteImport } from './routes/_authentic
 import { Route as AuthenticatedVisitorDiscoverRouteImport } from './routes/_authenticated/_visitor/discover'
 import { Route as AuthenticatedVisitorMyCodeRouteImport } from './routes/_authenticated/_visitor/my-code'
 import { Route as AuthenticatedVisitorPassportRouteImport } from './routes/_authenticated/_visitor/passport'
+import { Route as AuthenticatedVisitorPrivacyRouteImport } from './routes/_authenticated/_visitor/privacy'
 import { Route as AuthenticatedVisitorProfileRouteImport } from './routes/_authenticated/_visitor/profile'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin/index'
 import { Route as AuthenticatedAdminApprovalsRouteImport } from './routes/_authenticated/admin/approvals'
@@ -36,6 +37,7 @@ import { Route as AuthenticatedBusinessProfileRouteImport } from './routes/_auth
 import { Route as AuthenticatedStaffIndexRouteImport } from './routes/_authenticated/staff/index'
 import { Route as AuthenticatedStaffRecordRouteImport } from './routes/_authenticated/staff/record'
 import { Route as AuthenticatedStaffScanRouteImport } from './routes/_authenticated/staff/scan'
+import { Route as AuthenticatedVisitorExperienceExperienceIdRouteImport } from './routes/_authenticated/_visitor/experience.$experienceId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -103,6 +105,12 @@ const AuthenticatedVisitorPassportRoute =
   AuthenticatedVisitorPassportRouteImport.update({
     id: '/passport',
     path: '/passport',
+    getParentRoute: () => AuthenticatedVisitorRouteRoute,
+  } as any)
+const AuthenticatedVisitorPrivacyRoute =
+  AuthenticatedVisitorPrivacyRouteImport.update({
+    id: '/privacy',
+    path: '/privacy',
     getParentRoute: () => AuthenticatedVisitorRouteRoute,
   } as any)
 const AuthenticatedVisitorProfileRoute =
@@ -185,6 +193,12 @@ const AuthenticatedStaffScanRoute = AuthenticatedStaffScanRouteImport.update({
   path: '/scan',
   getParentRoute: () => AuthenticatedStaffRouteRoute,
 } as any)
+const AuthenticatedVisitorExperienceExperienceIdRoute =
+  AuthenticatedVisitorExperienceExperienceIdRouteImport.update({
+    id: '/experience/$experienceId',
+    path: '/experience/$experienceId',
+    getParentRoute: () => AuthenticatedVisitorRouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -198,6 +212,7 @@ export interface FileRoutesByFullPath {
   '/discover': typeof AuthenticatedVisitorDiscoverRoute
   '/my-code': typeof AuthenticatedVisitorMyCodeRoute
   '/passport': typeof AuthenticatedVisitorPassportRoute
+  '/privacy': typeof AuthenticatedVisitorPrivacyRoute
   '/profile': typeof AuthenticatedVisitorProfileRoute
   '/admin/approvals': typeof AuthenticatedAdminApprovalsRoute
   '/admin/audit': typeof AuthenticatedAdminAuditRoute
@@ -212,6 +227,7 @@ export interface FileRoutesByFullPath {
   '/admin/': typeof AuthenticatedAdminIndexRoute
   '/business/': typeof AuthenticatedBusinessIndexRoute
   '/staff/': typeof AuthenticatedStaffIndexRoute
+  '/experience/$experienceId': typeof AuthenticatedVisitorExperienceExperienceIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -222,6 +238,7 @@ export interface FileRoutesByTo {
   '/discover': typeof AuthenticatedVisitorDiscoverRoute
   '/my-code': typeof AuthenticatedVisitorMyCodeRoute
   '/passport': typeof AuthenticatedVisitorPassportRoute
+  '/privacy': typeof AuthenticatedVisitorPrivacyRoute
   '/profile': typeof AuthenticatedVisitorProfileRoute
   '/admin/approvals': typeof AuthenticatedAdminApprovalsRoute
   '/admin/audit': typeof AuthenticatedAdminAuditRoute
@@ -236,6 +253,7 @@ export interface FileRoutesByTo {
   '/admin': typeof AuthenticatedAdminIndexRoute
   '/business': typeof AuthenticatedBusinessIndexRoute
   '/staff': typeof AuthenticatedStaffIndexRoute
+  '/experience/$experienceId': typeof AuthenticatedVisitorExperienceExperienceIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -252,6 +270,7 @@ export interface FileRoutesById {
   '/_authenticated/_visitor/discover': typeof AuthenticatedVisitorDiscoverRoute
   '/_authenticated/_visitor/my-code': typeof AuthenticatedVisitorMyCodeRoute
   '/_authenticated/_visitor/passport': typeof AuthenticatedVisitorPassportRoute
+  '/_authenticated/_visitor/privacy': typeof AuthenticatedVisitorPrivacyRoute
   '/_authenticated/_visitor/profile': typeof AuthenticatedVisitorProfileRoute
   '/_authenticated/admin/approvals': typeof AuthenticatedAdminApprovalsRoute
   '/_authenticated/admin/audit': typeof AuthenticatedAdminAuditRoute
@@ -266,6 +285,7 @@ export interface FileRoutesById {
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
   '/_authenticated/business/': typeof AuthenticatedBusinessIndexRoute
   '/_authenticated/staff/': typeof AuthenticatedStaffIndexRoute
+  '/_authenticated/_visitor/experience/$experienceId': typeof AuthenticatedVisitorExperienceExperienceIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -281,6 +301,7 @@ export interface FileRouteTypes {
     | '/discover'
     | '/my-code'
     | '/passport'
+    | '/privacy'
     | '/profile'
     | '/admin/approvals'
     | '/admin/audit'
@@ -295,6 +316,7 @@ export interface FileRouteTypes {
     | '/admin/'
     | '/business/'
     | '/staff/'
+    | '/experience/$experienceId'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -305,6 +327,7 @@ export interface FileRouteTypes {
     | '/discover'
     | '/my-code'
     | '/passport'
+    | '/privacy'
     | '/profile'
     | '/admin/approvals'
     | '/admin/audit'
@@ -319,6 +342,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/business'
     | '/staff'
+    | '/experience/$experienceId'
   id:
     | '__root__'
     | '/'
@@ -334,6 +358,7 @@ export interface FileRouteTypes {
     | '/_authenticated/_visitor/discover'
     | '/_authenticated/_visitor/my-code'
     | '/_authenticated/_visitor/passport'
+    | '/_authenticated/_visitor/privacy'
     | '/_authenticated/_visitor/profile'
     | '/_authenticated/admin/approvals'
     | '/_authenticated/admin/audit'
@@ -348,6 +373,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/'
     | '/_authenticated/business/'
     | '/_authenticated/staff/'
+    | '/_authenticated/_visitor/experience/$experienceId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -449,6 +475,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedVisitorPassportRouteImport
       parentRoute: typeof AuthenticatedVisitorRouteRoute
     }
+    '/_authenticated/_visitor/privacy': {
+      id: '/_authenticated/_visitor/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof AuthenticatedVisitorPrivacyRouteImport
+      parentRoute: typeof AuthenticatedVisitorRouteRoute
+    }
     '/_authenticated/_visitor/profile': {
       id: '/_authenticated/_visitor/profile'
       path: '/profile'
@@ -547,6 +580,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedStaffScanRouteImport
       parentRoute: typeof AuthenticatedStaffRouteRoute
     }
+    '/_authenticated/_visitor/experience/$experienceId': {
+      id: '/_authenticated/_visitor/experience/$experienceId'
+      path: '/experience/$experienceId'
+      fullPath: '/experience/$experienceId'
+      preLoaderRoute: typeof AuthenticatedVisitorExperienceExperienceIdRouteImport
+      parentRoute: typeof AuthenticatedVisitorRouteRoute
+    }
   }
 }
 
@@ -554,7 +594,9 @@ interface AuthenticatedVisitorRouteRouteChildren {
   AuthenticatedVisitorDiscoverRoute: typeof AuthenticatedVisitorDiscoverRoute
   AuthenticatedVisitorMyCodeRoute: typeof AuthenticatedVisitorMyCodeRoute
   AuthenticatedVisitorPassportRoute: typeof AuthenticatedVisitorPassportRoute
+  AuthenticatedVisitorPrivacyRoute: typeof AuthenticatedVisitorPrivacyRoute
   AuthenticatedVisitorProfileRoute: typeof AuthenticatedVisitorProfileRoute
+  AuthenticatedVisitorExperienceExperienceIdRoute: typeof AuthenticatedVisitorExperienceExperienceIdRoute
 }
 
 const AuthenticatedVisitorRouteRouteChildren: AuthenticatedVisitorRouteRouteChildren =
@@ -562,7 +604,10 @@ const AuthenticatedVisitorRouteRouteChildren: AuthenticatedVisitorRouteRouteChil
     AuthenticatedVisitorDiscoverRoute: AuthenticatedVisitorDiscoverRoute,
     AuthenticatedVisitorMyCodeRoute: AuthenticatedVisitorMyCodeRoute,
     AuthenticatedVisitorPassportRoute: AuthenticatedVisitorPassportRoute,
+    AuthenticatedVisitorPrivacyRoute: AuthenticatedVisitorPrivacyRoute,
     AuthenticatedVisitorProfileRoute: AuthenticatedVisitorProfileRoute,
+    AuthenticatedVisitorExperienceExperienceIdRoute:
+      AuthenticatedVisitorExperienceExperienceIdRoute,
   }
 
 const AuthenticatedVisitorRouteRouteWithChildren =

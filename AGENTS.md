@@ -40,3 +40,8 @@ use the editor.
 - Businesses read feedback only via the `business_feedback` view and other users read businesses via `businesses_public`. Why: visitor identity and private contact details must never leak.
 - Signup role intent travels in sign-up metadata and is applied by the `handle_new_user` trigger, which only ever creates pending business/staff requests. Why: admin can never be self-assigned.
 - Brand components live in `src/components/beyond/`. Why: keeps shadcn `ui/` untouched.
+- `experiences.story_en/story_ar` are not readable from the browser (column grants); read them only with the `experience_story` RPC, which returns a story to a stamped visitor, the owning business or an admin. Never `select("*")` on `experiences`. Why: a story unlocks only after a visit.
+- Scan tokens are issued by `issueScanToken` in `src/lib/stamps.functions.ts`; only the SHA-256 hash from `hashScanToken` (`src/lib/scan-token.server.ts`) is stored, and redeeming must hash the scanned value the same way. Why: one token format for issuing and redeeming.
+- Visitor reads go through the query options in `src/lib/visitor.ts`; pure passport rules (pages, collection progress, tilt) live in `src/lib/passport.ts` with tests in `src/test/passport.test.ts`. Why: screens and the stamp-arrival watcher share one cache.
+- New-stamp detection lives only in `StampArrival`, mounted once in the visitor layout (live updates plus polling on My code). Why: one arrival flow, never two.
+- Elevation and motion use the `shadow-soft/lift/book/nav` tokens and the `animate-*` and `tap-bounce` utilities in `src/styles.css`. Why: one warm shadow and motion language.

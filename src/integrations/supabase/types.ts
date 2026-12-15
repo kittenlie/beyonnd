@@ -825,6 +825,13 @@ export type Database = {
           would_return: Database["public"]["Enums"]["return_intent"]
         }[]
       }
+      experience_story: {
+        Args: { _experience_id: string }
+        Returns: {
+          story_ar: string
+          story_en: string
+        }[]
+      }
       generate_beyond_id: { Args: Record<PropertyKey, never>; Returns: string }
       has_role: {
         Args: {

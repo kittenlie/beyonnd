@@ -17,7 +17,7 @@ export function ShellPage({
   return (
     <section className="animate-card-in">
       <h1 className="text-2xl font-extrabold text-secondary">{t(titleKey)}</h1>
-      <div className="mt-6 flex flex-col items-center gap-4 rounded-2xl border bg-card px-6 py-12 text-center">
+      <div className="mt-6 flex flex-col items-center gap-4 rounded-2xl border bg-card px-6 py-12 text-center shadow-soft">
         <span className="flex size-16 items-center justify-center rounded-full border-2 border-gold text-secondary outline-1 outline-offset-4 outline-gold">
           <Icon className="size-7" aria-hidden="true" />
         </span>
