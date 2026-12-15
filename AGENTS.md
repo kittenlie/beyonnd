@@ -50,3 +50,5 @@ use the editor.
 - Staff and owners see visitors only through `my_recent_stamps`. Why: no searching or browsing visitors.
 - Staff reads use `src/lib/staff.ts` (keys start `["staff", ...]`); pure scan and shift rules and refusal messages live in `src/lib/stamping.ts`, tested in `src/test/stamping.test.ts`. Why: one cache, one reason map.
 - `StampScanner` is shared by `/staff/scan` and `/business/scan`. Why: owners get the same scan screen.
+- Place guides live in `src/lib/editorial.ts` and every claim needs a matching source in `src/lib/sources.ts` (shown on `/admin/content`). Why: content must be researched, and sources stay admin-only.
+- Visitor screens show no DEMO/Unverified badges; sample status is disclosed once by `storiesNote` on Discover, while `is_demo` stays in data and admin/staff views. Why: clean visitor UI without hiding demo separation.

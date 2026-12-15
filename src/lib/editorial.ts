@@ -1,6 +1,6 @@
 /**
- * DEMO editorial features for the sample destinations, keyed by destination id.
- * Every feature is shown with the DEMO editorial note until a person in Al Dhafra has checked it.
+ * Place guides, keyed by destination id. Every factual claim must be backed by a source listed in
+ * src/lib/sources.ts for the same place; leave out anything no source supports.
  * Artwork keys map to illustrations (never presented as photographs) in components/beyond/Art.tsx.
  */
 export type Bi = { en: string; ar: string };
@@ -17,7 +17,7 @@ export type ArtKey =
   | "delmaHouse"
   | "mirfa"
   | "mirfaKites";
-export type CalloutKey = "calloutDidYouKnow" | "calloutNotice" | "calloutHeritage" | "calloutLookFor";
+export type CalloutKey = "calloutDidYouKnow" | "calloutNotice" | "calloutHeritage" | "calloutLookFor" | "calloutVisit";
 export type Block =
   | { kind: "h"; text: Bi }
   | { kind: "p"; text: Bi }
@@ -35,200 +35,179 @@ const figure = (image: ArtKey, en: string, ar: string): Block => ({ kind: "figur
 const FEATURES: Record<string, Feature> = {
   "d0000000-0000-4000-8000-000000000001": {
     hero: "liwa",
-    headline: { en: "Where the palms hold the sand back", ar: "حيث يصدّ النخيلُ الرمال" },
+    headline: { en: "Where green palms meet red dunes", ar: "حيث يلتقي النخيل الأخضر بالكثبان الحمراء" },
     intro: {
-      en: "Liwa is a long arc of villages and date gardens on the northern edge of the Rub' al Khali, the Empty Quarter. It is also where the story of Abu Dhabi's ruling family begins.",
-      ar: "ليوا قوسٌ طويل من القرى وبساتين النخيل على الحافة الشمالية للربع الخالي. ومنها أيضًا تبدأ حكاية الأسرة الحاكمة في أبوظبي.",
+      en: "Liwa Oasis curves for more than 100 kilometres along the northern edge of the Rub' al Khali, the Empty Quarter. It is the ancestral home of the Bani Yas tribe.",
+      ar: "تمتد واحة ليوا في قوس يزيد على 100 كيلومتر على الحافة الشمالية للربع الخالي، وهي الموطن الأول لقبيلة بني ياس.",
     },
     blocks: [
-      h("An oasis shaped like a crescent", "واحة على هيئة هلال"),
+      h("Water close to the surface", "ماءٌ قريب من السطح"),
       p(
-        "Seen on a map, Liwa is not one place but a chain: dozens of small settlements strung from east to west, each tucked into a hollow between high dunes. Fresh groundwater sits close to the surface here, and that is the whole secret. Where water could be reached, palms were planted, and where palms grew, families stayed.",
-        "على الخريطة لا تبدو ليوا مكانًا واحدًا بل سلسلة: عشرات التجمعات الصغيرة الممتدة من الشرق إلى الغرب، كلٌّ منها في منخفض بين كثبان عالية. المياه الجوفية العذبة قريبة من السطح هنا، وهذا هو السر كله. حيث أمكن الوصول إلى الماء زُرع النخيل، وحيث نما النخيل استقرت العائلات.",
+        "Liwa's secret is underground. The water table here lies close to the surface, and for generations it has supported date gardens and livestock. The result is one of the region's most striking contrasts: green palm groves set between orange-red dunes, many of them more than 150 metres high.",
+        "سرّ ليوا تحت الأرض. فالمياه الجوفية هنا قريبة من السطح، وقد أعانت أجيالًا على زراعة النخيل وتربية الماشية. والنتيجة من أجمل مشاهد التباين في المنطقة: بساتين نخيل خضراء بين كثبان برتقالية حمراء يتجاوز ارتفاع كثير منها 150 مترًا.",
+      ),
+      figure("liwaPalms", "Palms between the dunes. Illustration, not a photograph.", "نخيل بين الكثبان. رسم توضيحي وليس صورة فوتوغرافية."),
+      h("A life that moved with the seasons", "حياةٌ تتبع المواسم"),
+      p(
+        "Before oil, the people of Liwa raised camels and other livestock and farmed dates and crops. In the summer pearling season many travelled from the oasis to the coast to join their boats, then returned to the palms.",
+        "قبل النفط، ربّى أهل ليوا الإبل وسائر الماشية وزرعوا النخيل والمحاصيل. وفي موسم الغوص الصيفي كان كثيرون منهم يرتحلون من الواحة إلى الساحل للالتحاق بسفنهم، ثم يعودون إلى النخيل.",
       ),
       note(
         "calloutHeritage",
-        "Liwa is the ancestral home of the Bani Yas, the tribal confederation that includes the Al Nahyan, Abu Dhabi's ruling family. In the late 1700s their seat moved from the oasis to Abu Dhabi island on the coast.",
-        "ليوا هي الموطن الأول لبني ياس، الحلف القبلي الذي ينتمي إليه آل نهيان، الأسرة الحاكمة في أبوظبي. وفي أواخر القرن الثامن عشر انتقل مقرّهم من الواحة إلى جزيرة أبوظبي على الساحل.",
+        "The Bani Yas is the most numerous and significant tribe in the UAE, and Liwa is its ancestral home.",
+        "بنو ياس أكبر قبائل الإمارات عددًا وأعظمها شأنًا، وليوا موطنها الأول.",
       ),
-      h("A year measured in dates", "عامٌ يُقاس بالتمر"),
+      h("What to see: the Liwa forts", "ما تراه: حصون ليوا"),
       p(
-        "The date palm gave Liwa nearly everything: fruit that keeps through the year, trunks for building, and fronds woven into mats, baskets and the walls of arish summer houses. The harvest still sets the calendar. Each summer the Liwa Date Festival gathers growers to show the season's first rutab, the half-ripe dates prized for their softness.",
-        "أعطت النخلة ليوا كل شيء تقريبًا: ثمرًا يُحفظ طوال العام، وجذوعًا للبناء، وسعفًا يُنسج حُصُرًا وسلالًا وجدرانًا لبيوت العريش الصيفية. وما زال موسم الجني يضبط إيقاع السنة. في كل صيف يجمع مهرجان ليوا للرطب المزارعين لعرض أول رطب الموسم، وهو التمر نصف الناضج المحبوب لطراوته.",
+        "Forts guard the oasis. Two were built more than a century ago, and seven more from that era were reconstructed in the 1980s. Look for round watchtowers and walls at least three metres high, pierced with gun holes at regular intervals. Several, including Dhafeer and Mezaira'a, stand beside old water sources and are now surrounded by palm plantations.",
+        "تحرس الحصونُ الواحة. بُني اثنان منها قبل أكثر من قرن، وأُعيد بناء سبعة أخرى من تلك الحقبة في ثمانينيات القرن الماضي. ابحث عن أبراج المراقبة المستديرة والأسوار التي لا يقل ارتفاعها عن ثلاثة أمتار، وفيها فتحات للبنادق على مسافات منتظمة. ويقف عدد منها، مثل حصن ظفير وحصن المزيرعة، بجوار مصادر مياه قديمة تحيط بها اليوم مزارع النخيل.",
       ),
-      figure("liwaPalms", "Inside a date garden. Illustration, not a photograph of a specific farm.", "داخل بستان نخيل. رسم توضيحي وليس صورة لمزرعة بعينها."),
-      quote("Where water could be reached, palms were planted, and where palms grew, families stayed.", "حيث أمكن الوصول إلى الماء زُرع النخيل، وحيث نما النخيل استقرت العائلات."),
+      quote("Green palm groves set between orange-red dunes.", "بساتين نخيل خضراء بين كثبان برتقالية حمراء."),
       note(
-        "calloutLookFor",
-        "Mud-brick forts and watchtowers stand in several Liwa villages, and many have been restored. They are easy to spot from the road: the only tall shapes that are neither dune nor palm.",
-        "في عدد من قرى ليوا حصون وأبراج مراقبة من الطين، وقد رُمّم كثير منها. يسهل تمييزها من الطريق: فهي الأشكال العالية الوحيدة التي ليست كثيبًا ولا نخلة.",
-      ),
-      p(
-        "Go slowly. Liwa rewards the visitor who stops at a garden gate and asks what is ripening.",
-        "تمهّل. ليوا تكافئ الزائر الذي يقف عند باب بستان ويسأل عمّا ينضج الآن.",
+        "calloutVisit",
+        "Start at Al Dhafra Fort, opened in 2017 with a museum that introduces the region's forts, traditions and communities. In winter, during the Liwa International Festival, some Liwa forts open as cultural cafés with pop-up shops from local artisans.",
+        "ابدأ من قلعة الظفرة التي افتُتحت عام 2017 وفيها متحف يعرّف بحصون المنطقة وتقاليدها ومجتمعاتها. وفي الشتاء، خلال مهرجان ليوا الدولي، تفتح بعض حصون ليوا أبوابها مقاهيَ ثقافية ومتاجر مؤقتة للحرفيين المحليين.",
       ),
     ],
   },
   "d0000000-0000-4000-8000-000000000002": {
     hero: "moreeb",
-    headline: { en: "The dune that earns its name", ar: "الكثيب الذي يستحق اسمه" },
+    headline: { en: "The Terrifying Mountain", ar: "تلّ مرعب" },
     intro: {
-      en: "South of Liwa the road ends at a wall of sand. Tal Moreeb is one of the tallest dunes in the UAE, and its name is usually translated as the scary hill.",
-      ar: "جنوب ليوا ينتهي الطريق عند جدار من الرمل. تل مرعب واحد من أعلى الكثبان في الإمارات، واسمه يقول ما يكفي.",
+      en: "South of Liwa, Tal Moreeb rises more than 300 metres from the sand at a 50-degree incline, making it one of the world's tallest dunes. Its name is translated as the Terrifying Mountain.",
+      ar: "جنوب ليوا يرتفع تل مرعب أكثر من 300 متر بانحدار يبلغ 50 درجة، ما يجعله من أعلى الكثبان الرملية في العالم.",
     },
     blocks: [
       h("A slope you feel in your legs", "منحدرٌ تشعر به في ساقيك"),
       p(
-        "From below, the face looks almost vertical. It is not, but it is steep enough that climbing on foot becomes a slow zigzag, two steps up and one sliding back. The reward at the top is the view south: ridge after ridge of dunes running toward the Empty Quarter, with nothing built between them.",
-        "من الأسفل يبدو الوجه شبه عمودي. ليس كذلك، لكنه شديد الانحدار إلى حدّ يجعل الصعود مشيًا تعرّجًا بطيئًا: خطوتان إلى الأعلى وواحدة تنزلق إلى الخلف. والمكافأة في القمة هي المشهد جنوبًا: كثبان تتلو كثبانًا نحو الربع الخالي، ولا بناء بينها.",
+        "A paved road runs to the foot of the dune, and visitors can climb it on foot all year round. Be warned: at 50 degrees the climb is genuinely strenuous, and many people stop partway and simply take in the view of the dunes running south into the Empty Quarter.",
+        "يمتد طريق معبّد إلى أسفل الكثيب، ويمكن للزوار صعوده مشيًا طوال العام. لكن انتبه: الصعود على انحدار 50 درجة شاقّ فعلًا، وكثيرون يتوقفون في منتصف الطريق ليتأملوا الكثبان الممتدة جنوبًا نحو الربع الخالي.",
       ),
-      note(
-        "calloutDidYouKnow",
-        "Each winter a festival at Moreeb Dune brings drivers and riders to race straight up the face, alongside camel and horse races and falconry.",
-        "في كل شتاء يُقام مهرجان عند تل مرعب يتسابق فيه السائقون والدرّاجون صعودًا على وجه الكثيب، إلى جانب سباقات الهجن والخيل والصقارة.",
-      ),
-      h("After the engines stop", "بعد أن تصمت المحركات"),
+      figure("moreebCamp", "Evening at the foot of the dune. Illustration.", "المساء عند سفح الكثيب. رسم توضيحي."),
+      h("Where desert motorsport began", "حيث بدأت رياضة المحركات الصحراوية"),
       p(
-        "On an ordinary day there is no crowd. The sand changes colour through the afternoon, pale at noon and deep gold toward sunset, and the wind redraws the ridgeline overnight. Come late in the day, bring water, and stay until the first stars.",
-        "في الأيام العادية لا زحام. يتبدّل لون الرمل خلال العصر، شاحبًا عند الظهيرة وذهبيًّا عميقًا قبيل الغروب، وتعيد الريح رسم خط القمة ليلًا. تعالَ في آخر النهار، وأحضر ماءً، وابقَ حتى تظهر أولى النجوم.",
+        "Local drivers first tackled the slope in 2001, at the first Liwa festival. Every December and January the Moreeb Hill Climb returns as part of the Liwa International Festival, with four-wheel drives, quad bikes and dirt bikes racing up the face. A flat plain at the base is kept for competitors and spectators.",
+        "خاض السائقون المحليون هذا المنحدر أول مرة عام 2001 في أول مهرجان لليوا. وفي كل ديسمبر ويناير يعود تحدي تل مرعب ضمن مهرجان ليوا الدولي، حيث تتسابق سيارات الدفع الرباعي والدراجات الرباعية والنارية صعودًا على وجه الكثيب، ويُخصَّص سهل منبسط عند السفح للمتسابقين والمتفرجين.",
       ),
-      figure("moreebCamp", "Evening at the foot of the dunes. Illustration.", "المساء عند أسفل الكثبان. رسم توضيحي."),
       note(
-        "calloutLookFor",
-        "Look at the sand on the sheltered side of a ridge. The fine ripples there are drawn by the wind and are different every morning.",
-        "انظر إلى الرمل في الجهة المحمية من القمة. التموّجات الدقيقة هناك ترسمها الريح، وتختلف كل صباح.",
+        "calloutVisit",
+        "The dune is open year-round, not only during the festival. Liwa is about 250 kilometres from Abu Dhabi city, two and a half to three hours by car.",
+        "الكثيب مفتوح طوال العام وليس خلال المهرجان فقط. وتبعد ليوا نحو 250 كيلومترًا عن مدينة أبوظبي، أي ساعتين ونصف إلى ثلاث ساعات بالسيارة.",
       ),
     ],
   },
   "d0000000-0000-4000-8000-000000000003": {
     hero: "zayed",
-    headline: { en: "A desert town that keeps the old skills in practice", ar: "مدينة صحراوية تُبقي المهارات القديمة حيّة" },
+    headline: { en: "The town where camels are judged for beauty", ar: "المدينة التي تُحكَّم فيها الإبل بجمالها" },
     intro: {
-      en: "Madinat Zayed is the administrative centre of Al Dhafra. Founded in 1968, it carries the name of Sheikh Zayed bin Sultan Al Nahyan, the UAE's founding father.",
-      ar: "مدينة زايد هي المركز الإداري لمنطقة الظفرة. تأسست عام 1968 وتحمل اسم الشيخ زايد بن سلطان آل نهيان، الأب المؤسس لدولة الإمارات.",
+      en: "Madinat Zayed, in Al Dhafra, hosts a stage of the Al Dhafra Festival, the camel beauty season organised by the Abu Dhabi Heritage Authority.",
+      ar: "تستضيف مدينة زايد في منطقة الظفرة إحدى مراحل مهرجان الظفرة، موسم مزاينة الإبل الذي تنظمه هيئة أبوظبي للتراث.",
     },
     blocks: [
-      h("The festival on the edge of town", "المهرجان على أطراف المدينة"),
+      h("The mazayna", "المزاينة"),
       p(
-        "Each winter the Al Dhafra Festival sets up on the sands outside the town. Its best-known event is the camel mazayna, a contest in which camels are judged on their looks: the line of the neck, the shape of the head, the way the animal stands. Around it run falconry and saluki competitions, a date contest and a traditional market.",
-        "في كل شتاء يُقام مهرجان الظفرة على الرمال خارج المدينة. أشهر فعالياته مزاينة الإبل، وهي مسابقة تُحكَّم فيها الإبل بجمالها: امتداد الرقبة، وشكل الرأس، ووقفة الناقة. وحولها مسابقات للصقور والسلوقي، ومسابقة للتمور، وسوق شعبي.",
+        "A mazayna is not a race. At the Madinat Zayed Mazayna, purebred camels are judged for their appearance, lineage and elegance. The contest is divided into categories, including Asayel, Majaheem and Wadh camels.",
+        "المزاينة ليست سباقًا. ففي مزاينة مدينة زايد تُحكَّم الإبل الأصيلة بمظهرها ونسبها وأناقتها. وتُقسَّم المسابقة إلى فئات، منها الأصايل والمجاهيم والوضح.",
       ),
+      figure("zayedCamels", "Camels at a mazayna. Illustration.", "إبل في المزاينة. رسم توضيحي."),
       note(
         "calloutHeritage",
-        "Falconry is inscribed on UNESCO's Representative List of the Intangible Cultural Heritage of Humanity, in a listing shared by the UAE and many other countries.",
-        "الصقارة مدرجة في القائمة التمثيلية للتراث الثقافي غير المادي للبشرية لدى اليونسكو، في ملف تشترك فيه الإمارات مع دول عديدة.",
-      ),
-      figure("zayedCamels", "Camels dressed for show. Illustration.", "إبل مزيّنة للعرض. رسم توضيحي."),
-      h("Why it matters", "لماذا يهمّ ذلك"),
-      p(
-        "None of this is staged for visitors first. Breeding camels, flying falcons and grading dates are skills that families here still practise, and the festival is where they compare results. A visitor is welcome, and is mostly there to watch people who care about getting it right.",
-        "لا شيء من هذا يُقام للزوار أولًا. تربية الإبل وتدريب الصقور وفرز التمور مهارات ما زالت العائلات هنا تمارسها، والمهرجان هو المكان الذي تُقارن فيه النتائج. الزائر مرحَّب به، وهو هناك في الغالب ليشاهد أناسًا يحرصون على الإتقان.",
+        "Alongside the camel rounds, the festival season includes a traditional market where shops offer products that reflect Emirati heritage and traditional crafts.",
+        "إلى جانب أشواط الإبل، يضم موسم المهرجان سوقًا شعبيًا تعرض محالّه منتجات تعكس التراث الإماراتي والحرف التقليدية.",
       ),
       note(
-        "calloutNotice",
-        "Show camels are grouped by type. The dark-coated camels are called majahim and the lighter ones asayel.",
-        "تُقسَّم إبل المزاينة إلى فئات. الإبل الداكنة تُسمّى المجاهيم، والفاتحة تُسمّى الأصايل.",
+        "calloutVisit",
+        "In the 2026–27 season the Madinat Zayed stage runs from 3 to 10 December 2026. Check the Abu Dhabi Heritage Authority's announcements for future dates.",
+        "في موسم 2026–2027 تُقام مرحلة مدينة زايد من 3 إلى 10 ديسمبر 2026. راجع إعلانات هيئة أبوظبي للتراث لمعرفة المواعيد القادمة.",
       ),
     ],
   },
   "d0000000-0000-4000-8000-000000000004": {
     hero: "sby",
-    headline: { en: "An island set aside for wildlife", ar: "جزيرة خُصّصت للحياة البرية" },
+    headline: { en: "An island of wildlife and an ancient church", ar: "جزيرة الحياة البرية والكنيسة القديمة" },
     intro: {
-      en: "Off the coast near Jebel Dhanna lies Sir Bani Yas, the island that Sheikh Zayed turned into a nature reserve in the 1970s.",
-      ar: "قبالة الساحل قرب جبل الظنة تقع صير بني ياس، الجزيرة التي حوّلها الشيخ زايد إلى محمية طبيعية في سبعينيات القرن الماضي.",
+      en: "Sir Bani Yas lies nine kilometres off Jebel Dhanna. Sheikh Zayed bin Sultan Al Nahyan made it a nature reserve, and archaeologists have found 8,000 years of human activity here.",
+      ar: "تقع صير بني ياس على بعد تسعة كيلومترات من جبل الظنة. جعلها الشيخ زايد بن سلطان آل نهيان محمية طبيعية، وعثر فيها علماء الآثار على دلائل نشاط بشري يمتد 8000 عام.",
     },
     blocks: [
-      h("Room to roam", "متّسعٌ للتجوال"),
+      h("A desert island", "جزيرة صحراوية"),
       p(
-        "Much of the island is given over to the Arabian Wildlife Park, where animals move freely across open grassland. The best known is the Arabian oryx, the white antelope with long straight horns that had disappeared from the wild before breeding programmes like this one helped bring it back. Gazelles, giraffes and cheetahs share the park.",
-        "جزء كبير من الجزيرة مخصّص لمنتزه الحياة البرية العربية، حيث تتحرك الحيوانات بحرّية في مراعٍ مفتوحة. أشهرها المها العربي، الظبي الأبيض ذو القرنين الطويلين المستقيمين، الذي اختفى من البرية قبل أن تساعد برامج الإكثار مثل هذا البرنامج على إعادته. وتشاركه المنتزه الغزلان والزرافات والفهود.",
+        "The island covers more than 87 square kilometres, about 170 kilometres south-west of Abu Dhabi city. At its centre rises a range of salt dome mountains, up to 148 metres high, formed over millions of years.",
+        "تمتد الجزيرة على أكثر من 87 كيلومترًا مربعًا، على بعد نحو 170 كيلومترًا جنوب غرب مدينة أبوظبي. وفي وسطها سلسلة جبال من القباب الملحية يصل ارتفاعها إلى 148 مترًا، تكوّنت عبر ملايين السنين.",
       ),
+      h("Wildlife and nature", "الحياة البرية والطبيعة"),
+      p(
+        "As Sheikh Zayed worked to conserve Abu Dhabi's heritage, he also protected its nature. Sir Bani Yas became a reserve and is now home to thousands of animals and birds, including endangered species. Visitors can go on safari at the Arabian Wildlife Park.",
+        "كما عمل الشيخ زايد على صون تراث أبوظبي، حمى طبيعتها أيضًا. فصارت صير بني ياس محمية، وهي اليوم موطن لآلاف الحيوانات والطيور، منها أنواع مهددة بالانقراض. ويمكن للزوار القيام برحلة سفاري في منتزه الحياة البرية العربية.",
+      ),
+      figure("sbyMangrove", "The island's shoreline. Illustration.", "ساحل الجزيرة. رسم توضيحي."),
+      h("History: the church and monastery", "التاريخ: الكنيسة والدير"),
+      p(
+        "In 1992 a survey supported by Sheikh Zayed found a church, a monastery and courtyard houses on the island's eastern side. Dating to the 7th and 8th centuries CE, they are the earliest known evidence of Christianity in the UAE, and the site is open to the public.",
+        "في عام 1992 كشف مسح أثري دعمه الشيخ زايد عن كنيسة ودير ومنازل ذات أفنية في الجهة الشرقية من الجزيرة. وتعود إلى القرنين السابع والثامن الميلاديين، وهي أقدم دليل معروف على المسيحية في الإمارات، والموقع مفتوح للزوار.",
+      ),
+      quote("The church and monastery continued to exist after Islam became the dominant religion in the region.", "استمرت الكنيسة والدير بعد أن أصبح الإسلام الدين السائد في المنطقة."),
       note(
-        "calloutDidYouKnow",
-        "The island is named after the Bani Yas, the same tribal confederation whose home was Liwa Oasis.",
-        "تحمل الجزيرة اسم بني ياس، الحلف القبلي نفسه الذي كانت واحة ليوا موطنه.",
-      ),
-      h("Older than the reserve", "أقدم من المحمية"),
-      p(
-        "People were here long before the wildlife programme. In the 1990s archaeologists uncovered the remains of a Christian monastery and church on the island, dated to around the 7th and 8th centuries. It is the kind of find that quietly rearranges what you assumed about a place.",
-        "عاش الناس هنا قبل برنامج الحياة البرية بزمن طويل. في تسعينيات القرن الماضي كشف علماء الآثار عن بقايا دير وكنيسة مسيحيين في الجزيرة يعودان إلى نحو القرنين السابع والثامن الميلاديين. اكتشافٌ يعيد بهدوء ترتيب ما كنت تظنه عن المكان.",
-      ),
-      figure("sbyMangrove", "Mangroves at the water's edge. Illustration.", "أشجار القرم عند حافة الماء. رسم توضيحي."),
-      note(
-        "calloutLookFor",
-        "The hills in the middle of the island are a salt dome, pushed up from deep underground. Their streaked colours come from minerals.",
-        "التلال في وسط الجزيرة قبّة ملحية اندفعت من أعماق الأرض. وألوانها المخطّطة مصدرها المعادن.",
-      ),
-      p(
-        "The island is reached by boat from Jebel Dhanna. Check how visits are arranged before you travel.",
-        "يُوصَل إلى الجزيرة بالقارب من جبل الظنة. تحقّق من ترتيبات الزيارة قبل السفر.",
+        "calloutHeritage",
+        "Remains of once-thriving pearling villages on the island tell of the role Sir Bani Yas played in the history of the Bani Yas tribe.",
+        "تشهد بقايا قرى الغوص التي ازدهرت يومًا على الجزيرة بالدور الذي أدّته صير بني ياس في تاريخ قبيلة بني ياس.",
       ),
     ],
   },
   "d0000000-0000-4000-8000-000000000005": {
     hero: "delma",
-    headline: { en: "The pearl island", ar: "جزيرة اللؤلؤ" },
+    headline: { en: "The island of pearls and fresh water", ar: "جزيرة اللؤلؤ والماء العذب" },
     intro: {
-      en: "Delma is a small island far out in the Gulf, reached by ferry, and one of the longest-inhabited places in the emirate.",
-      ar: "دلما جزيرة صغيرة بعيدة في الخليج، يُوصَل إليها بالعبّارة، وهي من أقدم الأماكن المأهولة في الإمارة.",
+      en: "Delma Island lies 42 kilometres off the coast of Abu Dhabi. Rich in water and fertile soil, it has been lived on for around 7,000 years and was a major centre of the Gulf pearl trade.",
+      ar: "تقع جزيرة دلما على بعد 42 كيلومترًا من ساحل أبوظبي. غنية بالماء والتربة الخصبة، سكنها الإنسان منذ نحو 7000 عام، وكانت مركزًا رئيسيًا لتجارة اللؤلؤ في الخليج.",
     },
     blocks: [
-      h("Seven thousand years of staying", "سبعة آلاف عام من البقاء"),
+      h("A red island", "جزيرة حمراء"),
       p(
-        "Archaeologists working on Delma have found traces of a settlement around seven thousand years old. Among the finds were pottery that links the island to trade with Mesopotamia, and charred date stones that are among the earliest evidence of dates being eaten in the region. What kept people here was simple: Delma has fresh water.",
-        "عثر علماء الآثار في دلما على آثار مستوطنة عمرها نحو سبعة آلاف عام. من بين المكتشفات فخار يربط الجزيرة بالتجارة مع بلاد الرافدين، ونوى تمر متفحّم يُعدّ من أقدم الأدلة على أكل التمر في المنطقة. وما أبقى الناس هنا بسيط: في دلما ماء عذب.",
+        "Delma is a salt dome, a formation with cavities where water collects. Much of its rock is haematite, an iron-rich mineral that gives the island its red colour. That water drew people here: archaeological sites on Delma run from the Neolithic period to the 20th century.",
+        "دلما قبّة ملحية، وهي تكوين جيولوجي فيه تجاويف يتجمع فيها الماء. وكثير من صخورها من الهيماتيت، وهو معدن غني بالحديد يمنح الجزيرة لونها الأحمر. وقد اجتذب هذا الماء الناس إليها: فمواقعها الأثرية تمتد من العصر الحجري الحديث حتى القرن العشرين.",
       ),
       note(
         "calloutHeritage",
-        "For centuries Delma was a centre of the Gulf pearl trade. Diving boats stopped here for water and supplies, and merchants on the island bought and sold the season's pearls.",
-        "ظلّت دلما قرونًا مركزًا لتجارة اللؤلؤ في الخليج. كانت سفن الغوص تتوقف فيها للتزوّد بالماء والمؤن، وكان تجار الجزيرة يشترون لؤلؤ الموسم ويبيعونه.",
+        "Ships and merchants came from afar for Delma's annual pearling market and to take on fresh water from its underground supply.",
+        "كانت السفن والتجار يقصدون دلما من بعيد لحضور سوق اللؤلؤ السنوي والتزوّد بالماء العذب من مخزونها الجوفي.",
       ),
-      h("A merchant's house", "بيت تاجر"),
+      h("What to see: the old town", "ما تراه: البلدة القديمة"),
       p(
-        "That trade left buildings behind. The Delma Museum occupies the former house of a pearl merchant, built of coral stone and gypsum in the island's old quarter, near a small group of historic mosques.",
-        "تركت تلك التجارة مبانيَ خلفها. يقع متحف دلما في بيت كان لتاجر لؤلؤ، مبنيّ من الحجر المرجاني والجص في الحي القديم من الجزيرة، قرب مجموعة صغيرة من المساجد التاريخية.",
+        "Four historic buildings survive in the centre of the old town: Bait Al Muraikhi, home of the pearl merchant Mohammed bin Jassim Al Muraikhi and now the Delma Museum, and three traditional mosques, Al Muraikhi, Al Dossari and Al Muhannadi.",
+        "بقيت أربعة مبانٍ تاريخية في قلب البلدة القديمة: بيت المريخي، منزل تاجر اللؤلؤ محمد بن جاسم المريخي وهو اليوم متحف دلما، وثلاثة مساجد تقليدية هي مسجد المريخي ومسجد الدوسري ومسجد المهندي.",
       ),
-      figure("delmaHouse", "A coral-stone courtyard house. Illustration, not the museum itself.", "بيت بفناء من الحجر المرجاني. رسم توضيحي وليس المتحف نفسه."),
+      figure("delmaHouse", "A merchant's house on Delma. Illustration, not the museum itself.", "بيت تاجر في دلما. رسم توضيحي وليس المتحف نفسه."),
       note(
-        "calloutNotice",
-        "Coral-stone walls are rough and pale. Look closely and you can see fragments of shell and coral in the surface.",
-        "جدران الحجر المرجاني خشنة وفاتحة اللون. تأمّلها عن قرب تجد فيها شظايا الصدف والمرجان.",
-      ),
-      p(
-        "The pearl trade faded in the twentieth century, but the harbour is still the centre of island life, and fishing boats still go out from it.",
-        "خبت تجارة اللؤلؤ في القرن العشرين، لكن الميناء ما زال قلب الحياة في الجزيرة، وما زالت قوارب الصيد تخرج منه.",
+        "calloutVisit",
+        "Delma is reached by ferry from Jebel Dhanna, a crossing of around 90 minutes. Entry to the museum is free; check ferry times and museum hours before you travel.",
+        "يُوصَل إلى دلما بالعبّارة من جبل الظنة في رحلة تستغرق نحو 90 دقيقة. الدخول إلى المتحف مجاني، فتحقّق من مواعيد العبّارة وساعات المتحف قبل السفر.",
       ),
     ],
   },
   "d0000000-0000-4000-8000-000000000006": {
     hero: "mirfa",
-    headline: { en: "A coast town with time to spare", ar: "بلدة ساحلية لا تستعجل" },
+    headline: { en: "A quiet coast town and its beach", ar: "بلدة ساحلية هادئة وشاطئها" },
     intro: {
-      en: "Al Mirfa sits on the Gulf coast between Abu Dhabi city and Ruwais. It is a quiet town with a long beach, and for many travellers the first sight of the sea in Al Dhafra.",
-      ar: "تقع المرفأ على ساحل الخليج بين مدينة أبوظبي والرويس. بلدة هادئة بشاطئ طويل، وهي لكثير من المسافرين أول إطلالة على البحر في الظفرة.",
+      en: "Al Mirfa is a coastal town about 160 kilometres west of Abu Dhabi city. Its highlight is Mirfa Beach, the only developed beach in the Al Dhafra area.",
+      ar: "المرفأ بلدة ساحلية على بعد نحو 160 كيلومترًا غرب مدينة أبوظبي، وأبرز معالمها شاطئ المرفأ، الشاطئ الوحيد المجهّز في منطقة الظفرة.",
     },
     blocks: [
-      h("From nets to sails", "من الشباك إلى الأشرعة"),
+      h("Rooted in seafaring", "جذورٌ في البحر"),
       p(
-        "Like most settlements on this coast, Mirfa lived from the sea, by fishing and pearling. The water here stays shallow and calm a long way out, which is why small boats worked it for generations and why the beach suits an unhurried afternoon now.",
-        "مثل معظم بلدات هذا الساحل، عاشت المرفأ من البحر: صيدًا وغوصًا على اللؤلؤ. الماء هنا ضحل وهادئ لمسافة بعيدة، ولهذا عملت فيه القوارب الصغيرة أجيالًا، ولهذا يناسب الشاطئ اليوم عصرًا بلا عجلة.",
-      ),
-      note(
-        "calloutDidYouKnow",
-        "Al Mirfa hosts the Al Dhafra Water Festival, with kitesurfing and traditional dhow sailing races off the town beach.",
-        "تستضيف المرفأ مهرجان الظفرة البحري، وفيه التزلج الشراعي وسباقات المحامل الشراعية التقليدية قبالة شاطئ البلدة.",
+        "For most of the year Mirfa is uncrowded: a tranquil shoreline where families picnic, pitch a tent or cool off in turquoise water. Entry to the beach is free, and the small town nearby has supplies for a day out or a night of camping.",
+        "المرفأ هادئة معظم أيام السنة: شاطئ وادع تتنزه فيه العائلات أو تنصب خيامها أو تسبح في مياهه الفيروزية. الدخول إلى الشاطئ مجاني، وفي البلدة القريبة ما يلزم ليوم على البحر أو ليلة تخييم.",
       ),
       figure("mirfaKites", "Sails off the beach. Illustration.", "أشرعة قبالة الشاطئ. رسم توضيحي."),
-      h("What to do with an afternoon", "ماذا تفعل بعصرٍ كامل"),
+      h("The watersports festival", "مهرجان الرياضات المائية"),
       p(
-        "Walk the corniche, watch the tide move across the flats, and let the day be short on plans. Mirfa is also a natural pause on the road west to the Jebel Dhanna ferry, the crossing point for Delma and Sir Bani Yas.",
-        "تمشَّ على الكورنيش، وراقب المدّ وهو يعبر المسطحات، ودَع اليوم بلا خطط كثيرة. والمرفأ أيضًا استراحة طبيعية على الطريق غربًا إلى عبّارة جبل الظنة، نقطة العبور إلى دلما وصير بني ياس.",
+        "For a few weeks each February the town fills for the Al Dhafra Watersports Festival: sailing, rowing and stand-up paddleboarding, together with heritage marine races, dhow sailing, traditional markets and Emirati games that celebrate the UAE's seafaring culture.",
+        "لبضعة أسابيع في كل فبراير تمتلئ البلدة بمهرجان الظفرة للرياضات المائية: إبحار وتجديف وتجديف وقوفًا، إلى جانب السباقات البحرية التراثية والإبحار بالمحامل والأسواق الشعبية والألعاب الإماراتية التي تحتفي بثقافة البحر في الإمارات.",
       ),
       note(
-        "calloutLookFor",
-        "At low tide, wading birds feed on the exposed flats close to shore.",
-        "عند الجزر تتغذى الطيور الخوّاضة على المسطحات المكشوفة قرب الشاطئ.",
+        "calloutVisit",
+        "January to March brings the most pleasant weather. Nearby, the mangroves of Al Mugheirah Bay are worth exploring.",
+        "يكون الطقس في أجمل حالاته من يناير إلى مارس. وعلى مقربة تستحق أشجار القرم في خليج المغيرة الاستكشاف.",
       ),
     ],
   },

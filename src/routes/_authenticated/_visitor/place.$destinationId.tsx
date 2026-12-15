@@ -5,7 +5,7 @@ import { ArrowLeft, ArrowRight, MapPin } from "lucide-react";
 import { Art } from "@/components/beyond/Art";
 import { ExperienceCard } from "@/components/beyond/ExperienceCard";
 import { RouteError } from "@/components/beyond/RouteStates";
-import { DemoBadge, NotTranslatedHint, UnverifiedTag } from "@/components/beyond/Tags";
+import { NotTranslatedHint } from "@/components/beyond/Tags";
 import { destinationsQueryOptions } from "@/lib/business";
 import { featureFor, featureRank, nextStory } from "@/lib/editorial";
 import { CATEGORIES } from "@/lib/feedback";
@@ -95,8 +95,6 @@ function PlacePage() {
           {feature ? feature.headline[lang] : name.text}
         </h1>
         <p className="mt-4 flex flex-wrap gap-1">
-          {place.is_demo && <DemoBadge />}
-          {!place.is_verified && <UnverifiedTag />}
           <NotTranslatedHint show={name.untranslated || (!feature && summary.untranslated)} />
         </p>
         {intro ? (
@@ -104,7 +102,6 @@ function PlacePage() {
         ) : (
           <p className="mt-6 text-muted-foreground">{t("storyAwaiting")}</p>
         )}
-        {feature && <p className="mt-4 text-sm text-muted-foreground">{t("demoEditorial")}</p>}
       </header>
 
       {feature && (

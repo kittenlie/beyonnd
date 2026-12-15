@@ -504,7 +504,7 @@ export const en = {
     "Al Dhafra is the wide western country of Abu Dhabi: dunes that run to the Empty Quarter, oasis villages under date palms, and islands that once lived on pearls. Start with a story, then go and see it.",
   discoverInvite: "Read the first story",
   storiesHeading: "Stories from the region",
-  storiesNote: "Illustrations stand in until real photographs are added.",
+  storiesNote: "BEYOND is a prototype. The businesses shown are samples, not confirmed partners, and the pictures are illustrations, not photographs.",
   storiesEmpty: "No stories in this category yet.",
   illustration: "Illustration",
   demoEditorial: "DEMO editorial. Written as a sample and waiting to be checked by someone local.",
@@ -516,6 +516,13 @@ export const en = {
   calloutNotice: "A detail worth noticing",
   calloutHeritage: "Local heritage",
   calloutLookFor: "What to look out for",
+  calloutVisit: "Before you go",
+  sourcesTitle: "Research sources",
+  sourcesIntro: "The sources behind each place article and stamp story. Visitors never see this page.",
+  sourceSupports: "Supports",
+  sourceAccessed: "Accessed",
+  lastVerified: "Last checked",
+  sourcesPending: "Still needs research",
 } as const;
 
 export type DictKey = keyof typeof en;
@@ -1018,7 +1025,7 @@ export const ar: Record<DictKey, string> = {
     "الظفرة هي الغرب الواسع من أبوظبي: كثبان تمتد إلى الربع الخالي، وقرى واحات في ظل النخيل، وجزر عاشت يومًا على اللؤلؤ. ابدأ بحكاية، ثم اذهب لتراها.",
   discoverInvite: "اقرأ الحكاية الأولى",
   storiesHeading: "حكايات من المنطقة",
-  storiesNote: "الرسوم التوضيحية مؤقتة إلى أن تُضاف صور حقيقية.",
+  storiesNote: "بيوند نموذج أولي. الأنشطة التجارية المعروضة نماذج وليست شركاء مؤكَّدين، والصور رسوم توضيحية وليست صورًا فوتوغرافية.",
   storiesEmpty: "لا حكايات في هذه الفئة بعد.",
   illustration: "رسم توضيحي",
   demoEditorial: "محتوى تحريري تجريبي. كُتب كنموذج وبانتظار مراجعة من أهل المنطقة.",
@@ -1030,6 +1037,13 @@ export const ar: Record<DictKey, string> = {
   calloutNotice: "تفصيل يستحق الانتباه",
   calloutHeritage: "تراث محلي",
   calloutLookFor: "ما يستحق أن تبحث عنه",
+  calloutVisit: "قبل أن تذهب",
+  sourcesTitle: "مصادر البحث",
+  sourcesIntro: "المصادر التي يستند إليها كل مقال عن مكان وكل حكاية ختم. لا يرى الزوار هذه الصفحة.",
+  sourceSupports: "يدعم",
+  sourceAccessed: "تاريخ الاطلاع",
+  lastVerified: "آخر مراجعة",
+  sourcesPending: "ما زال يحتاج إلى بحث",
 };
 
 export type Lang = "en" | "ar";

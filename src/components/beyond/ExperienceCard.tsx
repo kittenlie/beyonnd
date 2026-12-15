@@ -2,9 +2,8 @@ import { Link } from "@tanstack/react-router";
 import { ChevronRight } from "lucide-react";
 
 import { Glyph } from "./Glyph";
-import { DemoBadge, UnverifiedTag } from "./Tags";
 
-/** One live stamp experience: a stamp-shaped symbol, title, where it is, a line about it, and honest tags. */
+/** One live stamp experience: a stamp-shaped symbol, title, where it is, a line about it, and the business. */
 export function ExperienceCard({
   id,
   title,
@@ -12,8 +11,6 @@ export function ExperienceCard({
   business,
   area,
   description,
-  isDemo,
-  unverified,
 }: {
   id: string;
   title: string;
@@ -21,8 +18,9 @@ export function ExperienceCard({
   business: string;
   area: string;
   description?: string;
-  isDemo: boolean;
-  unverified: boolean;
+  /** Kept for callers; sample status is disclosed once, not per card. */
+  isDemo?: boolean;
+  unverified?: boolean;
 }) {
   return (
     <Link
@@ -40,12 +38,6 @@ export function ExperienceCard({
         <span className="block font-bold leading-snug text-secondary">{title}</span>
         <span className="block truncate text-sm text-muted-foreground">{[business, area].filter(Boolean).join(" · ")}</span>
         {description && <span className="mt-1.5 line-clamp-2 block text-sm leading-relaxed text-foreground">{description}</span>}
-        {(isDemo || unverified) && (
-          <span className="mt-2 flex flex-wrap gap-1">
-            {isDemo && <DemoBadge />}
-            {unverified && <UnverifiedTag />}
-          </span>
-        )}
       </span>
       <ChevronRight className="mt-4 size-5 text-muted-foreground rtl:rotate-180" aria-hidden="true" />
     </Link>

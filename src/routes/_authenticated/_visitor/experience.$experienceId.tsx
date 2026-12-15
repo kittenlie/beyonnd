@@ -6,7 +6,7 @@ import { useState } from "react";
 import { FeedbackForm } from "@/components/beyond/FeedbackForm";
 import { ExperienceNotFound, RouteError } from "@/components/beyond/RouteStates";
 import { StampSeal } from "@/components/beyond/StampSeal";
-import { DemoBadge, NotTranslatedHint, UnverifiedTag } from "@/components/beyond/Tags";
+import { NotTranslatedHint } from "@/components/beyond/Tags";
 import { Drawer, DrawerContent, DrawerDescription, DrawerHeader, DrawerTitle } from "@/components/ui/drawer";
 import { profileQueryOptions } from "@/lib/account";
 import { useI18n } from "@/lib/i18n/I18nProvider";
@@ -87,8 +87,6 @@ function ExperiencePage() {
 
       <header className="space-y-3">
         <div className="flex flex-wrap items-center gap-2">
-          {experience.is_demo && <DemoBadge />}
-          {experience.destination && !experience.destination.is_verified && <UnverifiedTag />}
           <NotTranslatedHint show={title.untranslated} />
         </div>
         <h1 className="text-3xl font-extrabold text-secondary">{title.text}</h1>

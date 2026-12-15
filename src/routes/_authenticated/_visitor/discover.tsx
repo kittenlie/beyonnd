@@ -5,7 +5,6 @@ import { ArrowRight } from "lucide-react";
 import { Art } from "@/components/beyond/Art";
 import { ExperienceCard } from "@/components/beyond/ExperienceCard";
 import { ExperienceNotFound, RouteError } from "@/components/beyond/RouteStates";
-import { DemoBadge, UnverifiedTag } from "@/components/beyond/Tags";
 import { destinationsQueryOptions } from "@/lib/business";
 import { featureFor, featureRank } from "@/lib/editorial";
 import { CATEGORIES } from "@/lib/feedback";
@@ -63,12 +62,6 @@ function DiscoverPage() {
       meta: [name, region === name ? "" : region, category ? t(category.label) : ""].filter(Boolean).join(" · "),
       headline: feature ? feature.headline[lang] : name,
       intro: feature ? feature.intro[lang] : localized(lang, place.summary_en, place.summary_ar).text,
-      tags: (place.is_demo || !place.is_verified) && (
-        <span className="mt-3 flex flex-wrap gap-1">
-          {place.is_demo && <DemoBadge />}
-          {!place.is_verified && <UnverifiedTag />}
-        </span>
-      ),
     };
   };
 
@@ -151,7 +144,6 @@ function DiscoverPage() {
             <p className={cn(kicker, "mt-5 text-muted-foreground")}>{lead.meta}</p>
             <h3 className="mt-2 text-[1.75rem] leading-tight font-extrabold text-secondary text-balance">{lead.headline}</h3>
             {lead.intro && <p className="mt-3 line-clamp-4 leading-relaxed text-foreground">{lead.intro}</p>}
-            {lead.tags}
             <span className="mt-4 inline-flex items-center gap-2 font-bold text-primary">
               {t("readStory")}
               <ArrowRight className="size-5 rtl:rotate-180" aria-hidden="true" />
@@ -172,7 +164,6 @@ function DiscoverPage() {
                   <Art image={story.hero} alt="" className="aspect-[4/5] rounded-lg" />
                   <p className="mt-3 text-sm font-semibold text-muted-foreground">{story.name}</p>
                   <h3 className="mt-1 text-lg leading-snug font-extrabold text-secondary">{story.headline}</h3>
-                  {story.tags}
                 </Link>
               </li>
             ))}
@@ -193,7 +184,6 @@ function DiscoverPage() {
                     <span className="block text-sm font-semibold text-muted-foreground">{story.meta}</span>
                     <span className="mt-1 block text-xl leading-snug font-extrabold text-secondary">{story.headline}</span>
                     {story.intro && <span className="mt-2 line-clamp-2 block text-sm leading-relaxed text-foreground">{story.intro}</span>}
-                    {story.tags}
                   </span>
                   <Art image={story.hero} alt="" className="aspect-square rounded-lg" />
                 </Link>

@@ -8,7 +8,6 @@ import { cn } from "@/lib/utils";
 
 import { StampSeal } from "./StampSeal";
 import { StarPattern } from "./StarPattern";
-import { DemoBadge } from "./Tags";
 import { Wordmark, WordmarkAr } from "./Wordmark";
 
 export interface PassportSlot {
@@ -104,7 +103,6 @@ export function PassportPages({ slots, page, pageCount, justOpened, onPage, onCl
                   ) : (
                     <span className="sr-only">{t("notStampedYet")}</span>
                   )}
-                  {experience.is_demo && <DemoBadge className="mt-auto" />}
                 </Link>
               </li>
             );

@@ -7,7 +7,6 @@ import { cn } from "@/lib/utils";
 import { Celebration } from "./Celebration";
 import { Glyph } from "./Glyph";
 import { ProgressRing } from "./ProgressRing";
-import { DemoBadge } from "./Tags";
 
 export interface CollectionItem {
   id: string;
@@ -83,7 +82,6 @@ export function CollectionsRow({ items, userId }: { items: CollectionItem[]; use
             <span className="text-sm text-muted-foreground">
               {item.complete ? t("collectionComplete") : t("collectionCount", { n: item.done, total: item.total })}
             </span>
-            {item.isDemo && <DemoBadge />}
           </li>
         ))}
       </ul>
