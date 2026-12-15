@@ -1,14 +1,16 @@
 import { useQuery, useSuspenseQuery } from "@tanstack/react-query";
 import { Link, createFileRoute, notFound } from "@tanstack/react-router";
-import { ArrowLeft, Lock, MapPin, MapPinned, Store } from "lucide-react";
+import { ArrowLeft, ArrowRight, Lock, MapPin, MapPinned, Store } from "lucide-react";
 import { useState } from "react";
 
+import { Art } from "@/components/beyond/Art";
 import { FeedbackForm } from "@/components/beyond/FeedbackForm";
 import { ExperienceNotFound, RouteError } from "@/components/beyond/RouteStates";
 import { StampSeal } from "@/components/beyond/StampSeal";
 import { NotTranslatedHint } from "@/components/beyond/Tags";
 import { Drawer, DrawerContent, DrawerDescription, DrawerHeader, DrawerTitle } from "@/components/ui/drawer";
 import { profileQueryOptions } from "@/lib/account";
+import { featureFor } from "@/lib/editorial";
 import { useI18n } from "@/lib/i18n/I18nProvider";
 import { formatDate, localized } from "@/lib/passport";
 import {
@@ -73,17 +75,23 @@ function ExperiencePage() {
   const businessName = localized(lang, business.data?.name_en, business.data?.name_ar);
   const area = business.data?.area?.trim() || [place.text, region.text].filter(Boolean).join(" · ");
   const mapsUrl = business.data?.maps_url || experience.destination?.maps_url || null;
+  const feature = experience.destination_id ? featureFor(experience.destination_id) : undefined;
+  const highlights = feature ? feature.blocks.filter((block) => block.kind === "note") : [];
+  const pictures = feature ? feature.blocks.filter((block) => block.kind === "figure") : [];
   const hasFeedback = feedback.data?.some((row) => row.stamp_id === stamp?.id) ?? false;
 
   return (
     <article className="animate-card-in space-y-5">
-      <Link
-        to="/passport"
-        className="inline-flex min-h-11 items-center gap-2 font-semibold text-secondary"
-      >
-        <ArrowLeft className="size-5 rtl:rotate-180" aria-hidden="true" />
-        {t("backToPassport")}
-      </Link>
+      <div className="relative -mx-4 -mt-6">
+        <Art image={feature?.hero} alt="" eager tag className="h-64" />
+        <Link
+          to="/passport"
+          aria-label={t("backToPassport")}
+          className="absolute start-4 top-4 inline-flex size-11 items-center justify-center rounded-full bg-background text-secondary"
+        >
+          <ArrowLeft className="size-5 rtl:rotate-180" aria-hidden="true" />
+        </Link>
+      </div>
 
       <header className="space-y-3">
         <div className="flex flex-wrap items-center gap-2">
@@ -117,6 +125,63 @@ function ExperiencePage() {
           <NotTranslatedHint show={description.untranslated} />
           <p className="whitespace-pre-line text-foreground">{description.text}</p>
         </div>
+      )}
+
+      {feature && experience.destination_id && (
+        <section aria-labelledby="about-place" className="space-y-5" data-testid="place-guide">
+          <div>
+            <p className="text-xs font-bold text-primary ltr:tracking-[0.18em] ltr:uppercase">
+              {t("aboutThisPlace")}
+              {place.text ? ` · ${place.text}` : ""}
+            </p>
+            <h2 id="about-place" className="mt-2 text-2xl leading-snug font-extrabold text-secondary text-balance">
+              {feature.headline[lang]}
+            </h2>
+            <p className="mt-3 border-s-2 border-gold ps-4 text-lg leading-relaxed text-foreground">{feature.intro[lang]}</p>
+          </div>
+
+          {highlights.length > 0 && (
+            <div>
+              <h3 className="font-extrabold text-secondary">{t("highlightsTitle")}</h3>
+              <ul className="mt-3 space-y-3">
+                {highlights.map((block, index) => (
+                  <li key={index} className="rounded-lg bg-card p-4">
+                    <p className="flex items-center gap-2 text-xs font-bold text-primary ltr:tracking-[0.18em] ltr:uppercase">
+                      <span className="size-2 rotate-45 bg-gold" aria-hidden="true" />
+                      {t(block.label)}
+                    </p>
+                    <p className="mt-2 leading-relaxed text-foreground">{block.text[lang]}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {pictures.length > 0 && (
+            <div>
+              <h3 className="font-extrabold text-secondary">{t("picturesTitle")}</h3>
+              <ul className="mt-3 space-y-4">
+                {pictures.map((block, index) => (
+                  <li key={index}>
+                    <figure>
+                      <Art image={block.image} alt="" className="aspect-[3/2] rounded-lg" />
+                      <figcaption className="mt-2 text-sm leading-relaxed text-muted-foreground">{block.caption[lang]}</figcaption>
+                    </figure>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          <Link
+            to="/place/$destinationId"
+            params={{ destinationId: experience.destination_id }}
+            className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full border border-primary px-6 font-bold text-primary"
+          >
+            {t("readFullGuide")}
+            <ArrowRight className="size-5 rtl:rotate-180" aria-hidden="true" />
+          </Link>
+        </section>
       )}
 
       <section className={`${card} grid grid-cols-[auto_minmax(0,1fr)] items-center gap-4`}>
