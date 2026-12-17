@@ -51,6 +51,8 @@ function BusinessProfile() {
     category: business?.category ?? "",
     area: business?.area ?? "",
     maps_url: business?.maps_url ?? "",
+    latitude: business?.latitude == null ? "" : String(business.latitude),
+    longitude: business?.longitude == null ? "" : String(business.longitude),
     contact_phone: business?.contact_phone ?? "",
     contact_email: business?.contact_email ?? "",
   });
@@ -63,8 +65,16 @@ function BusinessProfile() {
 
   const save = useMutation({
     mutationFn: async (nextPhotos: string[]) => {
-      const clean = Object.fromEntries(Object.entries(form).map(([key, value]) => [key, value.trim() || null]));
-      const row = { ...clean, contact_public: contactPublic, photo_paths: nextPhotos };
+      const latitudeText = form.latitude.trim();
+      const longitudeText = form.longitude.trim();
+      const latitude = latitudeText ? Number(latitudeText) : null;
+      const longitude = longitudeText ? Number(longitudeText) : null;
+      if ((latitudeText && (!Number.isFinite(latitude) || latitude! < -90 || latitude! > 90)) || (longitudeText && (!Number.isFinite(longitude) || longitude! < -180 || longitude! > 180))) {
+        throw new Error("Coordinates must be valid latitude/longitude values");
+      }
+      const { latitude: _lat, longitude: _lon, ...textFields } = form;
+      const clean = Object.fromEntries(Object.entries(textFields).map(([key, value]) => [key, value.trim() || null]));
+      const row = { ...clean, latitude, longitude, contact_public: contactPublic, photo_paths: nextPhotos };
       const result = business
         ? await supabase.from("businesses").update(row).eq("id", business.id)
         : await supabase.from("businesses").insert({ ...row, owner_id: user.id });
@@ -72,6 +82,8 @@ function BusinessProfile() {
     },
     onSuccess: async () => {
       await queryClient.invalidateQueries({ queryKey: ["business", "mine", user.id] });
+      await queryClient.invalidateQueries({ queryKey: ["business-directory"] });
+      await queryClient.invalidateQueries({ queryKey: ["business-public"] });
       setNote("saved");
     },
     onError: () => setNote("failed"),
@@ -157,7 +169,10 @@ function BusinessProfile() {
         <TextField label={t("area")} value={form.area} onChange={set("area")} maxLength={80} />
         <div className="md:col-span-2">
           <TextField label={t("mapsLink")} value={form.maps_url} onChange={set("maps_url")} dir="ltr" type="url" maxLength={300} />
+          <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{t("coordinatesHint")}</p>
         </div>
+        <TextField label={t("latitudeLabel")} value={form.latitude} onChange={set("latitude")} dir="ltr" type="number" maxLength={30} />
+        <TextField label={t("longitudeLabel")} value={form.longitude} onChange={set("longitude")} dir="ltr" type="number" maxLength={30} />
       </section>
 
       <section className={`${cardClass} grid gap-4 md:grid-cols-2`}>

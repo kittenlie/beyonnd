@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { Outlet, createFileRoute, redirect } from "@tanstack/react-router";
-import { LayoutDashboard, MessageSquareText, ScanLine, Store, Tent } from "lucide-react";
+import { LayoutDashboard, MessageSquareText, Package, ScanLine, Store, Tent, Users } from "lucide-react";
 
 import { AppShell, type NavItem } from "@/components/beyond/AppShell";
 import { rolesQueryOptions } from "@/lib/account";
@@ -10,6 +10,8 @@ import { ownerStampingQueryOptions } from "@/lib/staff";
 const items: NavItem[] = [
   { to: "/business", labelKey: "navOverview", icon: LayoutDashboard, exact: true },
   { to: "/business/experiences", labelKey: "navExperiences", icon: Tent },
+  { to: "/business/offerings", labelKey: "navOfferings", icon: Package },
+  { to: "/business/opportunities", labelKey: "navYouthOpportunities", icon: Users },
   { to: "/business/feedback", labelKey: "navFeedback", icon: MessageSquareText },
   { to: "/business/profile", labelKey: "navProfile", icon: Store },
 ];

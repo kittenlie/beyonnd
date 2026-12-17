@@ -36,6 +36,13 @@
       "when": 1797328708402,
       "tag": "0004_business_photos_read",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1797546062780,
+      "tag": "0005_beyond_directory_community",
+      "breakpoints": true
     }
   ]
 }

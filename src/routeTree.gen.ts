@@ -19,7 +19,10 @@ import { Route as AuthenticatedHomeRouteImport } from './routes/_authenticated/h
 import { Route as AuthenticatedNoAccessRouteImport } from './routes/_authenticated/no-access'
 import { Route as AuthenticatedPendingRouteImport } from './routes/_authenticated/pending'
 import { Route as AuthenticatedStaffRouteRouteImport } from './routes/_authenticated/staff/route'
+import { Route as AuthenticatedVisitorBusinessesRouteImport } from './routes/_authenticated/_visitor/businesses'
+import { Route as AuthenticatedVisitorCommunityRouteImport } from './routes/_authenticated/_visitor/community'
 import { Route as AuthenticatedVisitorDiscoverRouteImport } from './routes/_authenticated/_visitor/discover'
+import { Route as AuthenticatedVisitorGuideRouteImport } from './routes/_authenticated/_visitor/guide'
 import { Route as AuthenticatedVisitorMyCodeRouteImport } from './routes/_authenticated/_visitor/my-code'
 import { Route as AuthenticatedVisitorPassportRouteImport } from './routes/_authenticated/_visitor/passport'
 import { Route as AuthenticatedVisitorPrivacyRouteImport } from './routes/_authenticated/_visitor/privacy'
@@ -33,11 +36,14 @@ import { Route as AuthenticatedAdminPilotLogRouteImport } from './routes/_authen
 import { Route as AuthenticatedBusinessIndexRouteImport } from './routes/_authenticated/business/index'
 import { Route as AuthenticatedBusinessExperiencesRouteImport } from './routes/_authenticated/business/experiences'
 import { Route as AuthenticatedBusinessFeedbackRouteImport } from './routes/_authenticated/business/feedback'
+import { Route as AuthenticatedBusinessOfferingsRouteImport } from './routes/_authenticated/business/offerings'
+import { Route as AuthenticatedBusinessOpportunitiesRouteImport } from './routes/_authenticated/business/opportunities'
 import { Route as AuthenticatedBusinessProfileRouteImport } from './routes/_authenticated/business/profile'
 import { Route as AuthenticatedBusinessScanRouteImport } from './routes/_authenticated/business/scan'
 import { Route as AuthenticatedStaffIndexRouteImport } from './routes/_authenticated/staff/index'
 import { Route as AuthenticatedStaffRecordRouteImport } from './routes/_authenticated/staff/record'
 import { Route as AuthenticatedStaffScanRouteImport } from './routes/_authenticated/staff/scan'
+import { Route as AuthenticatedVisitorBusinessesBusinessIdRouteImport } from './routes/_authenticated/_visitor/businesses.$businessId'
 import { Route as AuthenticatedVisitorExperienceExperienceIdRouteImport } from './routes/_authenticated/_visitor/experience.$experienceId'
 import { Route as AuthenticatedVisitorPlaceDestinationIdRouteImport } from './routes/_authenticated/_visitor/place.$destinationId'
 
@@ -91,10 +97,28 @@ const AuthenticatedStaffRouteRoute = AuthenticatedStaffRouteRouteImport.update({
   path: '/staff',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedVisitorBusinessesRoute =
+  AuthenticatedVisitorBusinessesRouteImport.update({
+    id: '/businesses',
+    path: '/businesses',
+    getParentRoute: () => AuthenticatedVisitorRouteRoute,
+  } as any)
+const AuthenticatedVisitorCommunityRoute =
+  AuthenticatedVisitorCommunityRouteImport.update({
+    id: '/community',
+    path: '/community',
+    getParentRoute: () => AuthenticatedVisitorRouteRoute,
+  } as any)
 const AuthenticatedVisitorDiscoverRoute =
   AuthenticatedVisitorDiscoverRouteImport.update({
     id: '/discover',
     path: '/discover',
+    getParentRoute: () => AuthenticatedVisitorRouteRoute,
+  } as any)
+const AuthenticatedVisitorGuideRoute =
+  AuthenticatedVisitorGuideRouteImport.update({
+    id: '/guide',
+    path: '/guide',
     getParentRoute: () => AuthenticatedVisitorRouteRoute,
   } as any)
 const AuthenticatedVisitorMyCodeRoute =
@@ -173,6 +197,18 @@ const AuthenticatedBusinessFeedbackRoute =
     path: '/feedback',
     getParentRoute: () => AuthenticatedBusinessRouteRoute,
   } as any)
+const AuthenticatedBusinessOfferingsRoute =
+  AuthenticatedBusinessOfferingsRouteImport.update({
+    id: '/offerings',
+    path: '/offerings',
+    getParentRoute: () => AuthenticatedBusinessRouteRoute,
+  } as any)
+const AuthenticatedBusinessOpportunitiesRoute =
+  AuthenticatedBusinessOpportunitiesRouteImport.update({
+    id: '/opportunities',
+    path: '/opportunities',
+    getParentRoute: () => AuthenticatedBusinessRouteRoute,
+  } as any)
 const AuthenticatedBusinessProfileRoute =
   AuthenticatedBusinessProfileRouteImport.update({
     id: '/profile',
@@ -201,6 +237,12 @@ const AuthenticatedStaffScanRoute = AuthenticatedStaffScanRouteImport.update({
   path: '/scan',
   getParentRoute: () => AuthenticatedStaffRouteRoute,
 } as any)
+const AuthenticatedVisitorBusinessesBusinessIdRoute =
+  AuthenticatedVisitorBusinessesBusinessIdRouteImport.update({
+    id: '/$businessId',
+    path: '/$businessId',
+    getParentRoute: () => AuthenticatedVisitorBusinessesRoute,
+  } as any)
 const AuthenticatedVisitorExperienceExperienceIdRoute =
   AuthenticatedVisitorExperienceExperienceIdRouteImport.update({
     id: '/experience/$experienceId',
@@ -223,7 +265,10 @@ export interface FileRoutesByFullPath {
   '/home': typeof AuthenticatedHomeRoute
   '/no-access': typeof AuthenticatedNoAccessRoute
   '/pending': typeof AuthenticatedPendingRoute
+  '/businesses': typeof AuthenticatedVisitorBusinessesRouteWithChildren
+  '/community': typeof AuthenticatedVisitorCommunityRoute
   '/discover': typeof AuthenticatedVisitorDiscoverRoute
+  '/guide': typeof AuthenticatedVisitorGuideRoute
   '/my-code': typeof AuthenticatedVisitorMyCodeRoute
   '/passport': typeof AuthenticatedVisitorPassportRoute
   '/privacy': typeof AuthenticatedVisitorPrivacyRoute
@@ -235,6 +280,8 @@ export interface FileRoutesByFullPath {
   '/admin/pilot-log': typeof AuthenticatedAdminPilotLogRoute
   '/business/experiences': typeof AuthenticatedBusinessExperiencesRoute
   '/business/feedback': typeof AuthenticatedBusinessFeedbackRoute
+  '/business/offerings': typeof AuthenticatedBusinessOfferingsRoute
+  '/business/opportunities': typeof AuthenticatedBusinessOpportunitiesRoute
   '/business/profile': typeof AuthenticatedBusinessProfileRoute
   '/business/scan': typeof AuthenticatedBusinessScanRoute
   '/staff/record': typeof AuthenticatedStaffRecordRoute
@@ -242,6 +289,7 @@ export interface FileRoutesByFullPath {
   '/admin/': typeof AuthenticatedAdminIndexRoute
   '/business/': typeof AuthenticatedBusinessIndexRoute
   '/staff/': typeof AuthenticatedStaffIndexRoute
+  '/businesses/$businessId': typeof AuthenticatedVisitorBusinessesBusinessIdRoute
   '/experience/$experienceId': typeof AuthenticatedVisitorExperienceExperienceIdRoute
   '/place/$destinationId': typeof AuthenticatedVisitorPlaceDestinationIdRoute
 }
@@ -251,7 +299,10 @@ export interface FileRoutesByTo {
   '/home': typeof AuthenticatedHomeRoute
   '/no-access': typeof AuthenticatedNoAccessRoute
   '/pending': typeof AuthenticatedPendingRoute
+  '/businesses': typeof AuthenticatedVisitorBusinessesRouteWithChildren
+  '/community': typeof AuthenticatedVisitorCommunityRoute
   '/discover': typeof AuthenticatedVisitorDiscoverRoute
+  '/guide': typeof AuthenticatedVisitorGuideRoute
   '/my-code': typeof AuthenticatedVisitorMyCodeRoute
   '/passport': typeof AuthenticatedVisitorPassportRoute
   '/privacy': typeof AuthenticatedVisitorPrivacyRoute
@@ -263,6 +314,8 @@ export interface FileRoutesByTo {
   '/admin/pilot-log': typeof AuthenticatedAdminPilotLogRoute
   '/business/experiences': typeof AuthenticatedBusinessExperiencesRoute
   '/business/feedback': typeof AuthenticatedBusinessFeedbackRoute
+  '/business/offerings': typeof AuthenticatedBusinessOfferingsRoute
+  '/business/opportunities': typeof AuthenticatedBusinessOpportunitiesRoute
   '/business/profile': typeof AuthenticatedBusinessProfileRoute
   '/business/scan': typeof AuthenticatedBusinessScanRoute
   '/staff/record': typeof AuthenticatedStaffRecordRoute
@@ -270,6 +323,7 @@ export interface FileRoutesByTo {
   '/admin': typeof AuthenticatedAdminIndexRoute
   '/business': typeof AuthenticatedBusinessIndexRoute
   '/staff': typeof AuthenticatedStaffIndexRoute
+  '/businesses/$businessId': typeof AuthenticatedVisitorBusinessesBusinessIdRoute
   '/experience/$experienceId': typeof AuthenticatedVisitorExperienceExperienceIdRoute
   '/place/$destinationId': typeof AuthenticatedVisitorPlaceDestinationIdRoute
 }
@@ -285,7 +339,10 @@ export interface FileRoutesById {
   '/_authenticated/home': typeof AuthenticatedHomeRoute
   '/_authenticated/no-access': typeof AuthenticatedNoAccessRoute
   '/_authenticated/pending': typeof AuthenticatedPendingRoute
+  '/_authenticated/_visitor/businesses': typeof AuthenticatedVisitorBusinessesRouteWithChildren
+  '/_authenticated/_visitor/community': typeof AuthenticatedVisitorCommunityRoute
   '/_authenticated/_visitor/discover': typeof AuthenticatedVisitorDiscoverRoute
+  '/_authenticated/_visitor/guide': typeof AuthenticatedVisitorGuideRoute
   '/_authenticated/_visitor/my-code': typeof AuthenticatedVisitorMyCodeRoute
   '/_authenticated/_visitor/passport': typeof AuthenticatedVisitorPassportRoute
   '/_authenticated/_visitor/privacy': typeof AuthenticatedVisitorPrivacyRoute
@@ -297,6 +354,8 @@ export interface FileRoutesById {
   '/_authenticated/admin/pilot-log': typeof AuthenticatedAdminPilotLogRoute
   '/_authenticated/business/experiences': typeof AuthenticatedBusinessExperiencesRoute
   '/_authenticated/business/feedback': typeof AuthenticatedBusinessFeedbackRoute
+  '/_authenticated/business/offerings': typeof AuthenticatedBusinessOfferingsRoute
+  '/_authenticated/business/opportunities': typeof AuthenticatedBusinessOpportunitiesRoute
   '/_authenticated/business/profile': typeof AuthenticatedBusinessProfileRoute
   '/_authenticated/business/scan': typeof AuthenticatedBusinessScanRoute
   '/_authenticated/staff/record': typeof AuthenticatedStaffRecordRoute
@@ -304,6 +363,7 @@ export interface FileRoutesById {
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
   '/_authenticated/business/': typeof AuthenticatedBusinessIndexRoute
   '/_authenticated/staff/': typeof AuthenticatedStaffIndexRoute
+  '/_authenticated/_visitor/businesses/$businessId': typeof AuthenticatedVisitorBusinessesBusinessIdRoute
   '/_authenticated/_visitor/experience/$experienceId': typeof AuthenticatedVisitorExperienceExperienceIdRoute
   '/_authenticated/_visitor/place/$destinationId': typeof AuthenticatedVisitorPlaceDestinationIdRoute
 }
@@ -318,7 +378,10 @@ export interface FileRouteTypes {
     | '/home'
     | '/no-access'
     | '/pending'
+    | '/businesses'
+    | '/community'
     | '/discover'
+    | '/guide'
     | '/my-code'
     | '/passport'
     | '/privacy'
@@ -330,6 +393,8 @@ export interface FileRouteTypes {
     | '/admin/pilot-log'
     | '/business/experiences'
     | '/business/feedback'
+    | '/business/offerings'
+    | '/business/opportunities'
     | '/business/profile'
     | '/business/scan'
     | '/staff/record'
@@ -337,6 +402,7 @@ export interface FileRouteTypes {
     | '/admin/'
     | '/business/'
     | '/staff/'
+    | '/businesses/$businessId'
     | '/experience/$experienceId'
     | '/place/$destinationId'
   fileRoutesByTo: FileRoutesByTo
@@ -346,7 +412,10 @@ export interface FileRouteTypes {
     | '/home'
     | '/no-access'
     | '/pending'
+    | '/businesses'
+    | '/community'
     | '/discover'
+    | '/guide'
     | '/my-code'
     | '/passport'
     | '/privacy'
@@ -358,6 +427,8 @@ export interface FileRouteTypes {
     | '/admin/pilot-log'
     | '/business/experiences'
     | '/business/feedback'
+    | '/business/offerings'
+    | '/business/opportunities'
     | '/business/profile'
     | '/business/scan'
     | '/staff/record'
@@ -365,6 +436,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/business'
     | '/staff'
+    | '/businesses/$businessId'
     | '/experience/$experienceId'
     | '/place/$destinationId'
   id:
@@ -379,7 +451,10 @@ export interface FileRouteTypes {
     | '/_authenticated/home'
     | '/_authenticated/no-access'
     | '/_authenticated/pending'
+    | '/_authenticated/_visitor/businesses'
+    | '/_authenticated/_visitor/community'
     | '/_authenticated/_visitor/discover'
+    | '/_authenticated/_visitor/guide'
     | '/_authenticated/_visitor/my-code'
     | '/_authenticated/_visitor/passport'
     | '/_authenticated/_visitor/privacy'
@@ -391,6 +466,8 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/pilot-log'
     | '/_authenticated/business/experiences'
     | '/_authenticated/business/feedback'
+    | '/_authenticated/business/offerings'
+    | '/_authenticated/business/opportunities'
     | '/_authenticated/business/profile'
     | '/_authenticated/business/scan'
     | '/_authenticated/staff/record'
@@ -398,6 +475,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/'
     | '/_authenticated/business/'
     | '/_authenticated/staff/'
+    | '/_authenticated/_visitor/businesses/$businessId'
     | '/_authenticated/_visitor/experience/$experienceId'
     | '/_authenticated/_visitor/place/$destinationId'
   fileRoutesById: FileRoutesById
@@ -480,11 +558,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedStaffRouteRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/_visitor/businesses': {
+      id: '/_authenticated/_visitor/businesses'
+      path: '/businesses'
+      fullPath: '/businesses'
+      preLoaderRoute: typeof AuthenticatedVisitorBusinessesRouteImport
+      parentRoute: typeof AuthenticatedVisitorRouteRoute
+    }
+    '/_authenticated/_visitor/community': {
+      id: '/_authenticated/_visitor/community'
+      path: '/community'
+      fullPath: '/community'
+      preLoaderRoute: typeof AuthenticatedVisitorCommunityRouteImport
+      parentRoute: typeof AuthenticatedVisitorRouteRoute
+    }
     '/_authenticated/_visitor/discover': {
       id: '/_authenticated/_visitor/discover'
       path: '/discover'
       fullPath: '/discover'
       preLoaderRoute: typeof AuthenticatedVisitorDiscoverRouteImport
+      parentRoute: typeof AuthenticatedVisitorRouteRoute
+    }
+    '/_authenticated/_visitor/guide': {
+      id: '/_authenticated/_visitor/guide'
+      path: '/guide'
+      fullPath: '/guide'
+      preLoaderRoute: typeof AuthenticatedVisitorGuideRouteImport
       parentRoute: typeof AuthenticatedVisitorRouteRoute
     }
     '/_authenticated/_visitor/my-code': {
@@ -578,6 +677,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedBusinessFeedbackRouteImport
       parentRoute: typeof AuthenticatedBusinessRouteRoute
     }
+    '/_authenticated/business/offerings': {
+      id: '/_authenticated/business/offerings'
+      path: '/offerings'
+      fullPath: '/business/offerings'
+      preLoaderRoute: typeof AuthenticatedBusinessOfferingsRouteImport
+      parentRoute: typeof AuthenticatedBusinessRouteRoute
+    }
+    '/_authenticated/business/opportunities': {
+      id: '/_authenticated/business/opportunities'
+      path: '/opportunities'
+      fullPath: '/business/opportunities'
+      preLoaderRoute: typeof AuthenticatedBusinessOpportunitiesRouteImport
+      parentRoute: typeof AuthenticatedBusinessRouteRoute
+    }
     '/_authenticated/business/profile': {
       id: '/_authenticated/business/profile'
       path: '/profile'
@@ -613,6 +726,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedStaffScanRouteImport
       parentRoute: typeof AuthenticatedStaffRouteRoute
     }
+    '/_authenticated/_visitor/businesses/$businessId': {
+      id: '/_authenticated/_visitor/businesses/$businessId'
+      path: '/$businessId'
+      fullPath: '/businesses/$businessId'
+      preLoaderRoute: typeof AuthenticatedVisitorBusinessesBusinessIdRouteImport
+      parentRoute: typeof AuthenticatedVisitorBusinessesRoute
+    }
     '/_authenticated/_visitor/experience/$experienceId': {
       id: '/_authenticated/_visitor/experience/$experienceId'
       path: '/experience/$experienceId'
@@ -630,8 +750,26 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface AuthenticatedVisitorBusinessesRouteChildren {
+  AuthenticatedVisitorBusinessesBusinessIdRoute: typeof AuthenticatedVisitorBusinessesBusinessIdRoute
+}
+
+const AuthenticatedVisitorBusinessesRouteChildren: AuthenticatedVisitorBusinessesRouteChildren =
+  {
+    AuthenticatedVisitorBusinessesBusinessIdRoute:
+      AuthenticatedVisitorBusinessesBusinessIdRoute,
+  }
+
+const AuthenticatedVisitorBusinessesRouteWithChildren =
+  AuthenticatedVisitorBusinessesRoute._addFileChildren(
+    AuthenticatedVisitorBusinessesRouteChildren,
+  )
+
 interface AuthenticatedVisitorRouteRouteChildren {
+  AuthenticatedVisitorBusinessesRoute: typeof AuthenticatedVisitorBusinessesRouteWithChildren
+  AuthenticatedVisitorCommunityRoute: typeof AuthenticatedVisitorCommunityRoute
   AuthenticatedVisitorDiscoverRoute: typeof AuthenticatedVisitorDiscoverRoute
+  AuthenticatedVisitorGuideRoute: typeof AuthenticatedVisitorGuideRoute
   AuthenticatedVisitorMyCodeRoute: typeof AuthenticatedVisitorMyCodeRoute
   AuthenticatedVisitorPassportRoute: typeof AuthenticatedVisitorPassportRoute
   AuthenticatedVisitorPrivacyRoute: typeof AuthenticatedVisitorPrivacyRoute
@@ -642,7 +780,11 @@ interface AuthenticatedVisitorRouteRouteChildren {
 
 const AuthenticatedVisitorRouteRouteChildren: AuthenticatedVisitorRouteRouteChildren =
   {
+    AuthenticatedVisitorBusinessesRoute:
+      AuthenticatedVisitorBusinessesRouteWithChildren,
+    AuthenticatedVisitorCommunityRoute: AuthenticatedVisitorCommunityRoute,
     AuthenticatedVisitorDiscoverRoute: AuthenticatedVisitorDiscoverRoute,
+    AuthenticatedVisitorGuideRoute: AuthenticatedVisitorGuideRoute,
     AuthenticatedVisitorMyCodeRoute: AuthenticatedVisitorMyCodeRoute,
     AuthenticatedVisitorPassportRoute: AuthenticatedVisitorPassportRoute,
     AuthenticatedVisitorPrivacyRoute: AuthenticatedVisitorPrivacyRoute,
@@ -685,6 +827,8 @@ const AuthenticatedAdminRouteRouteWithChildren =
 interface AuthenticatedBusinessRouteRouteChildren {
   AuthenticatedBusinessExperiencesRoute: typeof AuthenticatedBusinessExperiencesRoute
   AuthenticatedBusinessFeedbackRoute: typeof AuthenticatedBusinessFeedbackRoute
+  AuthenticatedBusinessOfferingsRoute: typeof AuthenticatedBusinessOfferingsRoute
+  AuthenticatedBusinessOpportunitiesRoute: typeof AuthenticatedBusinessOpportunitiesRoute
   AuthenticatedBusinessProfileRoute: typeof AuthenticatedBusinessProfileRoute
   AuthenticatedBusinessScanRoute: typeof AuthenticatedBusinessScanRoute
   AuthenticatedBusinessIndexRoute: typeof AuthenticatedBusinessIndexRoute
@@ -695,6 +839,9 @@ const AuthenticatedBusinessRouteRouteChildren: AuthenticatedBusinessRouteRouteCh
     AuthenticatedBusinessExperiencesRoute:
       AuthenticatedBusinessExperiencesRoute,
     AuthenticatedBusinessFeedbackRoute: AuthenticatedBusinessFeedbackRoute,
+    AuthenticatedBusinessOfferingsRoute: AuthenticatedBusinessOfferingsRoute,
+    AuthenticatedBusinessOpportunitiesRoute:
+      AuthenticatedBusinessOpportunitiesRoute,
     AuthenticatedBusinessProfileRoute: AuthenticatedBusinessProfileRoute,
     AuthenticatedBusinessScanRoute: AuthenticatedBusinessScanRoute,
     AuthenticatedBusinessIndexRoute: AuthenticatedBusinessIndexRoute,

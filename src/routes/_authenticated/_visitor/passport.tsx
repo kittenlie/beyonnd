@@ -81,6 +81,7 @@ function PassportPage() {
   const slots: PassportSlot[] = experiences.map((experience) => ({
     experience,
     stampedAt: stampedAt.get(experience.id) ?? null,
+    business: businesses.find((item) => item.id === experience.business_id) ?? null,
   }));
   const total = slots.length;
   const collected = slots.filter((slot) => slot.stampedAt !== null).length;
@@ -150,6 +151,7 @@ function PassportPage() {
         <PassportPages
           pages={pages}
           initialPage={page}
+          userId={user.id}
           justOpened={justOpened}
           onClose={() => setOpenState(false)}
         />

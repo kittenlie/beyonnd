@@ -107,6 +107,66 @@ export type Database = {
         }
         Relationships: []
       }
+      business_offerings: {
+        Row: {
+          business_id: string
+          created_at: string
+          description_ar: string | null
+          description_en: string | null
+          display_order: number
+          id: string
+          is_available: boolean
+          is_published: boolean
+          offering_type: string
+          price_label_ar: string | null
+          price_label_en: string | null
+          title_ar: string | null
+          title_en: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          business_id: string
+          created_at?: string
+          description_ar?: string | null
+          description_en?: string | null
+          display_order?: number
+          id?: string
+          is_available?: boolean
+          is_published?: boolean
+          offering_type: string
+          price_label_ar?: string | null
+          price_label_en?: string | null
+          title_ar?: string | null
+          title_en: string
+          updated_at?: string
+        }
+        Update: {
+          business_id?: string
+          created_at?: string
+          description_ar?: string | null
+          description_en?: string | null
+          display_order?: number
+          id?: string
+          is_available?: boolean
+          is_published?: boolean
+          offering_type?: string
+          price_label_ar?: string | null
+          price_label_en?: string | null
+          title_ar?: string | null
+          title_en?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "business_offerings_business_id_fkey"
+            columns: ["business_id"]
+            isOneToOne: false
+            referencedRelation: "businesses"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       businesses: {
         Row: {
           area: string | null
@@ -119,6 +179,9 @@ export type Database = {
           description_en: string | null
           id: string
           is_demo: boolean
+          is_youth_led: boolean
+          latitude: number | null
+          longitude: number | null
           maps_url: string | null
           name_ar: string | null
           name_en: string | null
@@ -139,6 +202,9 @@ export type Database = {
           description_en?: string | null
           id?: string
           is_demo?: boolean
+          is_youth_led?: boolean
+          latitude?: number | null
+          longitude?: number | null
           maps_url?: string | null
           name_ar?: string | null
           name_en?: string | null
@@ -158,6 +224,9 @@ export type Database = {
           description_en?: string | null
           id?: string
           is_demo?: boolean
+          is_youth_led?: boolean
+          latitude?: number | null
+          longitude?: number | null
           maps_url?: string | null
           name_ar?: string | null
           name_en?: string | null
@@ -351,7 +420,11 @@ export type Database = {
           how_to_en: string | null
           id: string
           is_demo: boolean
+          stamp_border: string | null
           stamp_glyph: string | null
+          stamp_ink: string | null
+          stamp_shape: string | null
+          stamp_text: string | null
           status: Database["public"]["Enums"]["experience_status"]
           story_ar: string | null
           story_en: string | null
@@ -370,7 +443,11 @@ export type Database = {
           how_to_en?: string | null
           id?: string
           is_demo?: boolean
+          stamp_border?: string | null
           stamp_glyph?: string | null
+          stamp_ink?: string | null
+          stamp_shape?: string | null
+          stamp_text?: string | null
           status?: Database["public"]["Enums"]["experience_status"]
           story_ar?: string | null
           story_en?: string | null
@@ -388,7 +465,11 @@ export type Database = {
           how_to_en?: string | null
           id?: string
           is_demo?: boolean
+          stamp_border?: string | null
           stamp_glyph?: string | null
+          stamp_ink?: string | null
+          stamp_shape?: string | null
+          stamp_text?: string | null
           status?: Database["public"]["Enums"]["experience_status"]
           story_ar?: string | null
           story_en?: string | null
@@ -807,6 +888,134 @@ export type Database = {
         }
         Relationships: []
       }
+      youth_applications: {
+        Row: {
+          applicant_id: string
+          created_at: string
+          id: string
+          note: string | null
+          opportunity_id: string
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          applicant_id: string
+          created_at?: string
+          id?: string
+          note?: string | null
+          opportunity_id: string
+          status?: string
+        }
+        Update: {
+          applicant_id?: string
+          created_at?: string
+          id?: string
+          note?: string | null
+          opportunity_id?: string
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "youth_applications_applicant_id_fkey"
+            columns: ["applicant_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "youth_applications_opportunity_id_fkey"
+            columns: ["opportunity_id"]
+            isOneToOne: false
+            referencedRelation: "youth_opportunities"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      youth_opportunities: {
+        Row: {
+          area: string | null
+          category: string
+          created_at: string
+          created_by: string
+          description_ar: string | null
+          description_en: string
+          eligibility_ar: string | null
+          eligibility_en: string | null
+          end_date: string | null
+          id: string
+          is_demo: boolean
+          organizer_business_id: string | null
+          skills_ar: string | null
+          skills_en: string | null
+          start_date: string | null
+          status: string
+          supervisor_label: string | null
+          title_ar: string | null
+          title_en: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          area?: string | null
+          category?: string
+          created_at?: string
+          created_by: string
+          description_ar?: string | null
+          description_en: string
+          eligibility_ar?: string | null
+          eligibility_en?: string | null
+          end_date?: string | null
+          id?: string
+          is_demo?: boolean
+          organizer_business_id?: string | null
+          skills_ar?: string | null
+          skills_en?: string | null
+          start_date?: string | null
+          status?: string
+          supervisor_label?: string | null
+          title_ar?: string | null
+          title_en: string
+          updated_at?: string
+        }
+        Update: {
+          area?: string | null
+          category?: string
+          created_at?: string
+          created_by?: string
+          description_ar?: string | null
+          description_en?: string
+          eligibility_ar?: string | null
+          eligibility_en?: string | null
+          end_date?: string | null
+          id?: string
+          is_demo?: boolean
+          organizer_business_id?: string | null
+          skills_ar?: string | null
+          skills_en?: string | null
+          start_date?: string | null
+          status?: string
+          supervisor_label?: string | null
+          title_ar?: string | null
+          title_en?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "youth_opportunities_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "youth_opportunities_organizer_business_id_fkey"
+            columns: ["organizer_business_id"]
+            isOneToOne: false
+            referencedRelation: "businesses"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       business_feedback: {
@@ -835,9 +1044,13 @@ export type Database = {
           description_en: string | null
           id: string | null
           is_demo: boolean | null
+          is_youth_led: boolean | null
+          latitude: number | null
+          longitude: number | null
           maps_url: string | null
           name_ar: string | null
           name_en: string | null
+          photo_paths: string[] | null
         }
         ComputedFields: never
         Relationships: []
@@ -954,9 +1167,13 @@ export type Database = {
           description_en: string
           id: string
           is_demo: boolean
+          is_youth_led: boolean
+          latitude: number
+          longitude: number
           maps_url: string
           name_ar: string
           name_en: string
+          photo_paths: string[]
         }[]
       }
     }

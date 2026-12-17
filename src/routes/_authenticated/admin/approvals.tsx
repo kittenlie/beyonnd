@@ -91,6 +91,13 @@ function ApprovalsPage() {
                   <p className="text-sm">
                     <bdi dir="ltr">{[row.contact_phone, row.contact_email].filter(Boolean).join(" · ")}</bdi>
                   </p>
+                  {row.status === "verified" && (
+                    <CheckField
+                      label={t("verifiedYouthFlag")}
+                      checked={row.is_youth_led}
+                      onChange={(value) => void act(() => supabase.from("businesses").update({ is_youth_led: value }).eq("id", row.id))}
+                    />
+                  )}
                   {row.status === "rejected" && row.rejection_reason && (
                     <p className="text-sm text-destructive">{t("bizStatusRejected", { reason: row.rejection_reason })}</p>
                   )}

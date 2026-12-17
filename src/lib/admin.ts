@@ -11,7 +11,7 @@ export const adminBusinessesQueryOptions = () =>
       const { data, error } = await supabase
         .from("businesses")
         .select(
-          "id, owner_id, name_en, name_ar, category, area, contact_phone, contact_email, status, rejection_reason, is_demo, owner:profiles(display_name, beyond_id)",
+          "id, owner_id, name_en, name_ar, category, area, contact_phone, contact_email, status, rejection_reason, is_demo, is_youth_led, owner:profiles(display_name, beyond_id)",
         )
         .order("created_at", { ascending: false })
         .limit(500);

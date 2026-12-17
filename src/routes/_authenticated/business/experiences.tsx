@@ -50,6 +50,10 @@ const EMPTY = {
   story_en: "",
   story_ar: "",
   stamp_glyph: "Compass",
+  stamp_shape: "",
+  stamp_ink: "",
+  stamp_border: "",
+  stamp_text: "",
   destination_id: "",
   status: "draft",
 };
@@ -83,6 +87,10 @@ function ExperiencesPage() {
         story_en: story.data?.[0]?.story_en ?? "",
         story_ar: story.data?.[0]?.story_ar ?? "",
         stamp_glyph: row.stamp_glyph ?? "Compass",
+        stamp_shape: row.stamp_shape ?? "",
+        stamp_ink: row.stamp_ink ?? "",
+        stamp_border: row.stamp_border ?? "",
+        stamp_text: row.stamp_text ?? "",
         destination_id: row.destination_id ?? "",
         status: row.status === "live" ? "live" : "draft",
       },
@@ -161,10 +169,14 @@ function ExperienceEditor({
 
   const save = useMutation({
     mutationFn: async () => {
-      const { destination_id, status, stamp_glyph, ...texts } = draft;
+      const { destination_id, status, stamp_glyph, stamp_shape, stamp_ink, stamp_border, stamp_text, ...texts } = draft;
       const row = {
         ...Object.fromEntries(Object.entries(texts).map(([key, value]) => [key, value.trim() || null])),
         stamp_glyph,
+        stamp_shape: stamp_shape || null,
+        stamp_ink: stamp_ink || null,
+        stamp_border: stamp_border || null,
+        stamp_text: stamp_text.trim().slice(0, 24) || null,
         destination_id: destination_id || null,
         status: status === "live" ? ("live" as const) : ("draft" as const),
       };
@@ -230,6 +242,15 @@ function ExperienceEditor({
         </fieldset>
       </div>
       <GlyphPicker label={t("stampGlyph")} value={draft.stamp_glyph} onChange={set("stamp_glyph")} />
+      <section className="space-y-3 rounded-2xl border border-gold/40 bg-sand/30 p-4">
+        <div><h3 className="font-bold text-secondary">{t("passportStampDesign")}</h3><p className="mt-1 text-xs text-muted-foreground">{t("stampStyleHint")}</p></div>
+        <div className="grid gap-3 sm:grid-cols-3">
+          <SelectField label={t("stampShapeLabel")} value={draft.stamp_shape} onChange={set("stamp_shape")} options={[{ value: "", label: t("stampAutoChoose") }, { value: "circle", label: t("stampCircle") }, { value: "oval", label: t("stampOval") }, { value: "rectangle", label: t("stampRectangle") }, { value: "postal", label: t("stampPostal") }, { value: "triangle", label: t("stampTriangle") }]} />
+          <SelectField label={t("stampInkLabel")} value={draft.stamp_ink} onChange={set("stamp_ink")} options={[{ value: "", label: t("stampAutoChoose") }, { value: "burgundy", label: t("stampBurgundy") }, { value: "blue", label: t("stampFadedBlue") }, { value: "green", label: t("stampPalmGreen") }, { value: "purple", label: t("stampMutedPurple") }, { value: "red", label: t("stampRed") }]} />
+          <SelectField label={t("stampBorderLabel")} value={draft.stamp_border} onChange={set("stamp_border")} options={[{ value: "", label: t("stampAutoChoose") }, { value: "single", label: t("stampSingle") }, { value: "double", label: t("stampDouble") }, { value: "dashed", label: t("stampDashed") }]} />
+        </div>
+        <TextField label={t("stampTextLabel")} value={draft.stamp_text} onChange={set("stamp_text")} maxLength={24} hint={t("stampTextHint")} />
+      </section>
       {problem === "titleRequired" && (
         <p role="alert" className="font-semibold text-destructive">
           {t("titleRequired")}

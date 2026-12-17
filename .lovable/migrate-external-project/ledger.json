@@ -1,0 +1,54 @@
+{
+  "source": "BEYOND_complete_code.zip",
+  "capabilities": [
+    {
+      "capability": "application code and routes",
+      "source": "uploaded archive",
+      "outcome": "merge into the existing BEYOND app",
+      "status": "pending",
+      "next_action": "copy the changed source files and verify the app"
+    },
+    {
+      "capability": "database schema",
+      "source": "archive types and data-access call sites; referenced SQL file was not included",
+      "outcome": "add only the required directory, offering, opportunity and stamp-customization fields",
+      "status": "pending",
+      "next_action": "apply and verify a migration on the existing Lovable Cloud database"
+    },
+    {
+      "capability": "existing records and auth identities",
+      "source": "current Lovable Cloud project; archive contains no record export",
+      "outcome": "preserve current accounts, roles, businesses, passport data and sessions",
+      "status": "preserved",
+      "next_action": "verify existing data remains readable"
+    },
+    {
+      "capability": "business photo storage",
+      "source": "existing Lovable Cloud storage",
+      "outcome": "preserve the current private bucket and signed-photo flow",
+      "status": "preserved",
+      "next_action": "check a directory read"
+    },
+    {
+      "capability": "BEYOND Guide AI",
+      "source": "src/lib/guide.functions.ts",
+      "outcome": "use the existing authenticated Lovable AI Gateway setup",
+      "status": "pending",
+      "next_action": "verify types and availability without generating a paid answer"
+    },
+    {
+      "capability": "public endpoints, callbacks, schedules, payments and email",
+      "source": "archive inspection",
+      "outcome": "no new external endpoint, callback, schedule, payment or email capability detected",
+      "status": "not_applicable",
+      "next_action": "none"
+    },
+    {
+      "capability": "runtime verification",
+      "source": "imported application",
+      "outcome": "run focused tests and browser checks",
+      "status": "pending",
+      "next_action": "verify after import"
+    }
+  ]
+}

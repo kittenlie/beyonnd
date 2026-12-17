@@ -13,7 +13,7 @@ export const myBusinessQueryOptions = (userId: string) =>
       const { data, error } = await supabase
         .from("businesses")
         .select(
-          "id, name_en, name_ar, description_en, description_ar, category, area, maps_url, contact_phone, contact_email, contact_public, status, rejection_reason, photo_paths, is_demo",
+          "id, name_en, name_ar, description_en, description_ar, category, area, maps_url, contact_phone, contact_email, contact_public, status, rejection_reason, photo_paths, is_demo, latitude, longitude",
         )
         .eq("owner_id", userId)
         .order("created_at")
@@ -31,7 +31,7 @@ export const myExperiencesQueryOptions = (businessId: string) =>
       const { data, error } = await supabase
         .from("experiences")
         .select(
-          "id, destination_id, title_en, title_ar, description_en, description_ar, how_to_en, how_to_ar, stamp_glyph, status, allow_owner_stamping, is_demo",
+          "id, destination_id, title_en, title_ar, description_en, description_ar, how_to_en, how_to_ar, stamp_glyph, stamp_shape, stamp_ink, stamp_border, stamp_text, status, allow_owner_stamping, is_demo",
         )
         .eq("business_id", businessId)
         .order("created_at")
